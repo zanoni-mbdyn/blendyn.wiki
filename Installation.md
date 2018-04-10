@@ -47,8 +47,8 @@ A few optional packages are needed to enable importing
 needed to enable the plotting of [MBDyn](https://www.mbdyn.org/) from the 
 [Blender](https://www.blender.org) interface.
 
-## Linux
-### Fedora 23, 24 and 25
+## GNU/Linux
+### Fedora
 Just install Blender from the repos (This is **important**, as the Blender
 version from the repos will work with the *system* version of Python, and does
 not come with a bundled python distribution) and install the python packages needed to
@@ -70,9 +70,9 @@ Other system packages might be required by `pip` during the installation, for ex
 `hdf5-devel`, `python3-cffi`, `libffi-devel`, `netcdf4-python3`. Pay attention
 to the error messages, as you should always do :)
 
-### Ubuntu 14.04 LTS and 16.04 LTS
+### Ubuntu and OpenSuse
 The procedure is similar to the Fedora one. Again, this assumes that you have
-installed Blender *from the Ubuntu repos*. Install
+installed Blender *from the distribution repos*. Install
 [pip](https://pypi.python.org/pypi/pip) if it is not installed yet
 - - - 
 `# apt-get install python3-pip`
@@ -98,6 +98,11 @@ way with
 - - -
 Please be aware that I'm not totally sure that the development package is needed
 here: `pip` might be happy with just the regular `libffi` package.
+In OpenSuse, the NetCDF packages required to enable NetCDF support to both MBDyn and Blendyn can be installed with<sup>[1](#thankspitton)</sup>
+```
+# apt-get install libnetcdf_c++-devel
+# apt-get install netcdf-devel
+```
 
 ### MacOSX
 This is were things get interesting. I'll just give my experience with `OsX
@@ -130,4 +135,8 @@ the one in the Blender application folder:
 - - - 
 
 ### Windows
-Not tested yet... You're welcome to do it and tell us how it went! :)
+Not tested yet... You're welcome to go ahead with it and tell us how it went! :)
+
+Just as a side note, from Windows 10 Microsoft has introduced the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), which makes it very easy to compile and install MBDyn under Windows. It should be possible, by also [installing an X server](https://www.pcworld.com/article/3055403/windows/windows-10s-bash-shell-can-run-graphical-linux-applications-with-this-trick.html), to install Blender from the GNU/Linux repos and follow the guides above. Be aware though that we have *not* directly checked this.
+
+<a name="thankspitton">1</a>: Thanks to Stefano Francesco Pitton for the tip.
