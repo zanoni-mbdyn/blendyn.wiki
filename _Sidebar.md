@@ -5,3 +5,4 @@
 * [Running MBDyn](https://github.com/zanoni-mbdyn/blendyn/wiki/Run-Mbdyn)
 * [Plotting](https://github.com/zanoni-mbdyn/blendyn/wiki/Plotting)
 * [Tutorials](https://github.com/zanoni-mbdyn/blendyn/wiki/Tutorials)
+* [FAQs](https://github.com/zanoni-mbdyn/blendyn/wiki/FAQs)
