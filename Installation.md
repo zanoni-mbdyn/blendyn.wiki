@@ -27,9 +27,10 @@ checkbox on the right.
 ![User preferences panel of Blender --- Add-ons tab](images/blender_user_pref_1.png)
 ---
 
-Additionally, for deformable elements to be visualized correctly, you need to
-activate the `Auto Run Python Script` option in the `File` tab of the Blender
-User Preferences, as shown in the picture below.
+Additionally, for some elements (like beams, for example) to be 
+visualized correctly, you need to activate the `Auto Run Python Script` 
+option in the `File` tab of the Blender User Preferences, as shown in 
+the picture below.
 
 ---
 ![User preferences panel of Blender -- File tab](images/blender_user_pref_2.png)
@@ -41,6 +42,16 @@ A few optional packages are needed to enable importing
 [NetCDF](http://www.unidata.ucar.edu/software/netcdf/) format, which in turn is
 needed to enable the plotting of [MBDyn](https://www.mbdyn.org/) from the 
 [Blender](https://www.blender.org) interface.
+
+**Important note:** some bugs have been reported using the latest version of Blendyn
+with Blender 2.76 under Ubuntu. Apparently, the bug is related to Blender code and 
+not Blendyn code, since it doesn't appear in other versions of Blender and neither in
+the same version on a different platform (our test case was Blender 2.76 on Mac OsX). 
+In this cases, a possible solution is to install a different version of Blender using 
+precompiled binaries available on the [Blender website](https://www.blender.org). 
+To use the system standard Python intallation with a Blender pre-compiled binary, 
+you can follow [these instructions](https://docs.blender.org/api/current/info_tips_and_tricks.html#bundled-python-extensions). Be sure to download a version of Blender that is designed to use the
+same Python version that is available on your system.
 
 ## GNU/Linux
 ### Fedora
