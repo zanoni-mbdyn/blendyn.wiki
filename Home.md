@@ -33,12 +33,9 @@ especially regarding the visualization of [MBDyn][2]
 aerodynamic/hydraulic/electrical systems, and so on. Any feedback, help, feature
 request is welcomed but please be aware that the project is currently maintained
 by a very small group of developers. Therefore, remember
----
+
 > *Patience is the calm acceptance that things can happen in a different order
-> than the one you have in mind.*
->
->                                                            David G. Allen
----
+> than the one you have in mind.* -- David G. Allen
 
   [1]: https://www.blender.org/
   [2]: https://www.mbdyn.org/
