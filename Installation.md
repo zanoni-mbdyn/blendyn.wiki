@@ -149,8 +149,8 @@ Microsoft documentation to get started from scratch. This guide also assumes tha
 the distribution installed in the WSL is Ubuntu. 
 
 The part related to the [MBDyn](https://www.mdbyn.org/) installation can be used 
-also as a reference for a _Blendyn-friendly_ MBDyn installation in the Ubuntu 
-(and most of Debian and Ubuntu based) distributions. 
+also as a reference for a _Blendyn-friendly_ MBDyn installation in Ubuntu 
+(and most of Debian and Ubuntu based distributions). 
 
 Also, please note that in the following guide, as was the case in the other sections
 above, commands preceded by `#` should be issued from with _administrator_ privileges.
