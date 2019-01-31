@@ -263,4 +263,5 @@ As usual, download the `.zip` from this repo and install the addon following the
 instructions at the top of this page.
 
 <a name="thankspitton">1</a>: Thanks to Stefano Francesco Pitton for the tip.
+
 <a name="thankssurra">2</a>: Kindly sponsored by Jacopo Surra.
