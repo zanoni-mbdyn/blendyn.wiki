@@ -168,15 +168,15 @@ Open WSL and install the required (first `apt install` line) and additional
 
 Download [MBDyn](https://www.mdbyn.org/) in the Windows environment and move 
 the `.tar.gz` archive in a location where WSL can see it. For example, assuming
-that your user name in WSL is *linux_username*, and your username in Windows is
-*windows_username*, you can copy it in 
+that your user name in WSL is `*linux_username*`, and your username in Windows is
+`*windows_username*`, you can copy it in 
 ```
 C:\Users\*windows_username*\AppData\Local\Packages\*distribution_folder*\LocalState\rootfs\home\*linux_username*\Downloads
 ```
-where *distibution_folder* varies among distributions. For Ubuntu, it is 
-called `CanonicalGroupLimited.UbuntuonWindows`. 
+where `*distibution_folder*` varies among GNU/Linux distributions. 
+For Ubuntu, it is called `CanonicalGroupLimited.UbuntuonWindows`. 
 
-Nowin WSL cd into the above mentioned directory and extract the archive
+Now in WSL cd into the above mentioned directory and extract the archive
 (here we will assume that you have downloaded MBDyn version 1.7.3):
 ```
 $ cd Downloads/
@@ -184,7 +184,7 @@ $ tar xzvf mbdyn-1.7.3.tar.gz
 $ cd mbdyn-1.7.3/
 ```
 
-Now you are ready to configure the MBDyn package:
+You are ready to configure, build, and install the MBDyn package:
 ```
 $ ./configure --enable-netcdf --enable-lapack --prefix=/usr/local
 $ make -j4
@@ -227,9 +227,12 @@ Download and install also GTK3 for Windows, you can find it
 [here](https://github.com/tschoonj/gtk-for-windows-runtime-environment-installer/releases/).
 
 Now it is time to set up the Python's path in Windows 10 environmental variables.
-Go to `My Computer -> Properties -> Advanced System Settings -> Environment Variables`
-Add `PYTHON` and `PYTHONPATH` environment variables including Python installation
-location. Directories must be separated by a semicolon. For example, for Python 3.5:
+Go to 
+```
+My Computer -> Properties -> Advanced System Settings -> Environment Variables
+```
+Add `PYTHON` and `PYTHONPATH` environment variables, holding Python's installation
+paths. Directories must be separated by a semicolon. For example, for Python 3.5:
 ```
 C:\Program Files\Python35\
 C:\Program Files\Python35\DLLs
@@ -257,8 +260,8 @@ import tinycss
 import lxml
 import cssselect
 ```
-If the run smoothly without errors, the Python 3.5 installation and the additional
-modules have been correctly recognised by Blender.
+If they all run smoothly without errors, the Python 3.5 installation 
+and the additional modules have been correctly recognised by Blender.
 
 ### Installing Blendyn
 As usual, download the `.zip` from this repo and install the addon following the
