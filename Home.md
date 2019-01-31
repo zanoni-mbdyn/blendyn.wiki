@@ -32,7 +32,7 @@ especially regarding the visualization of [MBDyn][2]
 *elements*, i.e. algebraic joint, deformable components,
 aerodynamic/hydraulic/electrical systems, and so on. Any feedback, help, feature
 request is welcomed but please be aware that the project is currently maintained
-by a single developer (yes, that would be me). So...
+by a very small group of developers.
 
 ---
 > *Patience is the calm acceptance that things can happen in a different order
@@ -43,6 +43,61 @@ by a single developer (yes, that would be me). So...
 
 # **Blendyn** Change Log
 
+## [1.1.0]
+**Blendyn** got a huge amount of new features in this release, thanks in
+particular to the work of (Janga Reddy)[https://github.com/janga1997], who is
+coding for us in this year
+(Google Summer of Code)[https://summerofcode.withgoogle.com/]!
+
+### Added
+- Support for non-integer import frequencies, also allowing the user to select
+  the import frequency automatically, based on the the current render FPS
+  settings
+  -- Details in Issue https://github.com/zanoni-mbdyn/blendyn/pull/18
+- Full logging of info, warning and error messages in a `.bylog` file that can
+  be loaded in the Text Editor and updates during the execution of Blendyn
+  -- Details in Issue https://github.com/zanoni-mbdyn/blendyn/issues/13
+- The MBDyn results can now be loaded partially, selecting the simulation time
+  interval of interest
+  -- Details in PR https://github.com/zanoni-mbdyn/blendyn/pull/15
+- The full path of the currently selected MBDyn output file is shown in the UI
+  -- Details in Issue https://github.com/zanoni-mbdyn/blendyn/issues/16
+- The `Import all elements to the scene` button, that allows to
+  import all the elements at once
+- The MBDyn simulation can now be controlled directly from the Blender
+  interface, using the `Run Simulation` panel
+  -- Details in PR https://github.com/zanoni-mbdyn/blendyn/pull/12
+- MBDyn references found in the (optional) `.rfm` output file can now be imported
+  as empties
+- Support for Prismatic, Axial Rotation, Brake, Distance, Gimbal, In Line and In Plane
+  Joints import
+  -- Details in PRs https://github.com/zanoni-mbdyn/blendyn/pull/19 and 
+     https://github.com/zanoni-mbdyn/blendyn/pull/22
+
+### Changed
+- When importing the data into an already animated scene but using a newly
+  created .nc or .mov file which ends before the previous import, the frames
+  that come after the last timestep are now deleted 
+  -- Details in Issue https://github.com/zanoni-mbdyn/blendyn/issues/6
+- Blender Objects belonging to removed MBDyn entities can now hidden or deleted
+  -- Details in Issue https://github.com/zanoni-mbdyn/blendyn/issues/9
+- (slightly) The layout of the `MBDyn Elements` panel in the Scene Properties area
+
+### Fixed
+- A bug that didn't allow the objects in the scene to be moved in the correct
+  way when MBDyn text output was used 
+  -- Details in Issue https://github.com/zanoni-mbdyn/blendyn/issues/3
+- A bug that resulted in an unhandled exception when trying to re-import an element
+  that exists already in the scene
+- Reduced a lot the size of the repo when clone 
+  -- Details in Issue https://github.com/zanoni-mbdyn/blendyn/issues/4
+- A bug in the computation of the section twist in `beam3` and `beam2` elements
+- The update method for `beam3` elements has been modified and now strange
+  behaviors during the first visualization of the animated keyframes are gone
+- A lot of other small bugs
+- Blendyn now supports also MDByn models in which the output of some nodes
+  has been disabled
+  -- Details in PR https://github.com/zanoni-mbdyn/blendyn/pull/24
 ## [1.0.0]
 **Blendyn** is born! Would-have-been version 1.5.0 of **mbdyn-blender** has officialy been
 renamed **Blendyn** (version 1.0.0) and given a sleek new logo!
