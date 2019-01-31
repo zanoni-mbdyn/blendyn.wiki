@@ -141,8 +141,21 @@ the one in the Blender application folder:
 - - - 
 
 ### Windows
-Not tested yet... You're welcome to go ahead with it and tell us how it went! :)
+The following guide<sup>[2](#thankssurra)</sup> will provide help in the installation of 
+both [MBDyn](https://www.mdbyn.org/) and Blendyn in Windows 10 operating system, using
+the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about)
+feature. It assumes that WSL is installed, so please refer to the linked page on the
+Microsoft documentation to get started from scratch. This guide also assumes that
+the distribution installed in the WSL is Ubuntu, so the part related to the  
+[MBDyn](https://www.mdbyn.org/) installation can be used also as a reference for a
+_Blendyn-friendly_ MBDyn installation.
 
-Just as a side note, from Windows 10 Microsoft has introduced the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), which makes it very easy to compile and install MBDyn under Windows. It should be possible, by also [installing an X server](https://www.pcworld.com/article/3055403/windows/windows-10s-bash-shell-can-run-graphical-linux-applications-with-this-trick.html), to install Blender from the GNU/Linux repos and follow the guides above. Be aware though that we have *not* directly checked this.
-
+Open WSL and install the required (first `apt install` line) and additional 
+(second `apt install` line) packages for MBDyn:
+```
+# apt update
+# apt install make gcc g++ gfortran
+# apt install liblapack-dev libnetcdf-dev libnetcdf-cxx-legacy-dev
+```
 <a name="thankspitton">1</a>: Thanks to Stefano Francesco Pitton for the tip.
+<a name="thankspitton">1</a>: Kindly sponsored by Jacopo Surra.
