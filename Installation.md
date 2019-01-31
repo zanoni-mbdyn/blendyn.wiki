@@ -112,8 +112,8 @@ In OpenSuse, the NetCDF packages required to enable NetCDF support to both MBDyn
 
 ### MacOSX
 This is were things get interesting. I'll just give my experience with `OsX
-10.9.5`, `Blender 2.76b` and `MacPorts`. Be aware that YMMV, greatly, if you
-try other combinations.
+10.9.5` and `10.13.6`, `Blender 2.76b` and `MacPorts`. 
+Be aware that YMMV, greatly, if you try other combinations.
 
 First install the python34 port and the related pip port:
 - - -
@@ -141,8 +141,126 @@ the one in the Blender application folder:
 - - - 
 
 ### Windows
-Not tested yet... You're welcome to go ahead with it and tell us how it went! :)
+The following guide<sup>[2](#thankssurra)</sup> will provide help in the installation of 
+both [MBDyn](https://www.mdbyn.org/) and Blendyn in Windows 10 operating system, using
+the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about)
+feature. It assumes that WSL is installed, so please refer to the linked page on the
+Microsoft documentation to get started from scratch. This guide also assumes that
+the distribution installed in the WSL is Ubuntu, so the part related to the  
+[MBDyn](https://www.mdbyn.org/) installation can be used also as a reference for a
+_Blendyn-friendly_ MBDyn installation. 
 
-Just as a side note, from Windows 10 Microsoft has introduced the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), which makes it very easy to compile and install MBDyn under Windows. It should be possible, by also [installing an X server](https://www.pcworld.com/article/3055403/windows/windows-10s-bash-shell-can-run-graphical-linux-applications-with-this-trick.html), to install Blender from the GNU/Linux repos and follow the guides above. Be aware though that we have *not* directly checked this.
+Also, please note that in the following guide, as was the case in the other sections
+above, commands preceded by `#` should be issued from with _administrator_ privileges.
+This, generally, in the GNU/Linux environment, means that they should be preceded by 
+a "sudo" statement. Commands preceded by a `$` can instead be issued by a normal user.
+
+#### Installing MBDyn
+Open WSL and install the required (first `apt install` line) and additional 
+(second `apt install` line) packages for MBDyn:
+```
+# apt update
+# apt install make gcc g++ gfortran
+# apt install liblapack-dev libnetcdf-dev libnetcdf-cxx-legacy-dev
+```
+
+Download [MBDyn](https://www.mdbyn.org/) in the Windows environment and move 
+the `.tar.gz` archive in a location where WSL can see it. For example, assuming
+that your user name in WSL is *linux_username*, and your username in Windows is
+*windows_username*, you can copy it in 
+```
+C:\Users\*windows_username*\AppData\Local\Packages\*distribution_folder*\LocalState\rootfs\home\*linux_username*\Downloads
+```
+where *distibution_folder* varies among distributions. For Ubuntu, it is 
+called `CanonicalGroupLimited.UbuntuonWindows`. 
+
+Nowin WSL cd into the above mentioned directory and extract the archive
+(here we will assume that you have downloaded MBDyn version 1.7.3):
+```
+$ cd Downloads/
+$ tar xzvf mbdyn-1.7.3.tar.gz
+$ cd mbdyn-1.7.3/
+```
+
+Now you are ready to configure the MBDyn package:
+```
+$ ./configure --enable-netcdf --enable-lapack --prefix=/usr/local
+$ make -j4
+# make install
+```
+the choice of changing the prefix to `/usr/local` is arbitrary: one can choose
+to keep the default prefix `/usr/local/mbdyn` and add the `/usr/local/mbdyn/bin`
+directory to the systems' `PATH` environment variable (look
+[here](https://opensource.com/article/17/6/set-path-linux), for example, 
+for more information).
+
+### Installing Blender
+Head over to the [Blender](https://www.blender.org/) website and download 
+the release that you want, *avoiding the 2.8 beta*: the Python API of Blender
+will be changed in version 2.8, and Blendyn has not yet been upgraded to 
+follow suit.
+
+Hereafter, it will be assumed that Blender version `2.79b` has been installed.
+
+### Installing Python
+Open Blender, open the Python Console and note the Python version that Blender
+uses. For the purposes of this guide, we'll suppose it is version `3.5.3`.
+
+Now download Python from the [official website](https://www.python.org/), 
+choosing the version that Blender is using. In our example, 
+you would choose `3.5.3`.
+
+In the Python setup dialog, select `Add Python to environment variables` under
+`Advanced Options`. 
+
+Once Python has been installed, open a `Command Prompt (cmd)` as _Administrator_
+and use `pip` to install the additional packages required to run Blendyn with
+all features enabled:
+```
+> pip3 install --upgrade setuptools
+> pip3 install netCDF4 pygal cairosvg tinycss lxml cssselect
+```
+
+Download and install also GTK3 for Windows, you can find it
+[here](https://github.com/tschoonj/gtk-for-windows-runtime-environment-installer/releases/).
+
+Now it is time to set up the Python's path in Windows 10 environmental variables.
+Go to `My Computer -> Properties -> Advanced System Settings -> Environment Variables`
+Add `PYTHON` and `PYTHONPATH` environment variables including Python installation
+location. Directories must be separated by a semicolon. For example, for Python 3.5:
+```
+C:\Program Files\Python35\
+C:\Program Files\Python35\DLLs
+C:\Program Files\Python35\include
+C:\Program Files\Python35\Lib
+C:\Program Files\Python35\libs
+C:\Program Files\Python35\Scripts
+C:\Program Files\Python35\Tools
+C:\Program Files\Python35\tcl
+```
+Now you can **delete** the `python` folder in the Blender installation directory, 
+which for Blender 2.79 should be
+```
+C:\Program Files\Blender Foundation\Blender\2.79\
+```
+
+#### Check that everything is fine
+Open Blender 2.79, open a Python Console and type the following commands, one after
+the other:
+```
+import netCDF4
+import pygal
+import cairosvg
+import tinycss
+import lxml
+import cssselect
+```
+If the run smoothly without errors, the Python 3.5 installation and the additional
+modules have been correctly recognised by Blender.
+
+### Installing Blendyn
+As usual, download the `.zip` from this repo and install the addon following the
+instructions at the top of this page.
 
 <a name="thankspitton">1</a>: Thanks to Stefano Francesco Pitton for the tip.
+<a name="thankssurra">2</a>: Kindly sponsored by Jacopo Surra.
