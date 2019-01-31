@@ -3,11 +3,6 @@ The basic installation of the add-on is very simple. Download the repository as 
 `.zip` file using the **Download ZIP** button at the top right of the repository
 [main page](https://github.com/zanoni-mbdyn/blendyn/). 
 
-You can also choose to download the official releases 
-[here](https://github.com/zanoni-mbdyn/blendyn/releases). Just please make sure to 
-download the `.zip` version of the source code and to **rename** the file `blendyn-master.zip`
-**before** installing the add-on.
-
 > NOTE: please check that the current active branch is "master", unless you are
 > an MBDyn developer or, in general, have access to the bleeding edge MBDyn's 
 > repository.
@@ -32,9 +27,10 @@ checkbox on the right.
 ![User preferences panel of Blender --- Add-ons tab](images/blender_user_pref_1.png)
 ---
 
-Additionally, for deformable elements to be visualized correctly, you need to
-activate the `Auto Run Python Script` option in the `File` tab of the Blender
-User Preferences, as shown in the picture below.
+Additionally, for some elements (like beams, for example) to be 
+visualized correctly, you need to activate the `Auto Run Python Script` 
+option in the `File` tab of the Blender User Preferences, as shown in 
+the picture below.
 
 ---
 ![User preferences panel of Blender -- File tab](images/blender_user_pref_2.png)
@@ -47,8 +43,18 @@ A few optional packages are needed to enable importing
 needed to enable the plotting of [MBDyn](https://www.mbdyn.org/) from the 
 [Blender](https://www.blender.org) interface.
 
-## Linux
-### Fedora 22 and 23
+**Important note:** some bugs have been reported using the latest version of Blendyn
+with Blender 2.76 under Ubuntu. Apparently, the bug is related to Blender code and 
+not Blendyn code, since it doesn't appear in other versions of Blender and neither in
+the same version on a different platform (our test case was Blender 2.76 on Mac OsX). 
+In this cases, a possible solution is to install a different version of Blender using 
+precompiled binaries available on the [Blender website](https://www.blender.org). 
+To use the system standard Python intallation with a Blender pre-compiled binary, 
+you can follow [these instructions](https://docs.blender.org/api/current/info_tips_and_tricks.html#bundled-python-extensions). Be sure to download a version of Blender that is designed to use the
+same Python version that is available on your system.
+
+## GNU/Linux
+### Fedora
 Just install Blender from the repos (This is **important**, as the Blender
 version from the repos will work with the *system* version of Python, and does
 not come with a bundled python distribution) and install the python packages needed to
@@ -70,9 +76,9 @@ Other system packages might be required by `pip` during the installation, for ex
 `hdf5-devel`, `python3-cffi`, `libffi-devel`, `netcdf4-python3`. Pay attention
 to the error messages, as you should always do :)
 
-### Ubuntu 14.04 LTS and 16.04 LTS
+### Ubuntu and OpenSuse
 The procedure is similar to the Fedora one. Again, this assumes that you have
-installed Blender *from the Ubuntu repos*. Install
+installed Blender *from the distribution repos*. Install
 [pip](https://pypi.python.org/pypi/pip) if it is not installed yet
 - - - 
 `# apt-get install python3-pip`
@@ -98,6 +104,11 @@ way with
 - - -
 Please be aware that I'm not totally sure that the development package is needed
 here: `pip` might be happy with just the regular `libffi` package.
+In OpenSuse, the NetCDF packages required to enable NetCDF support to both MBDyn and Blendyn can be installed with<sup>[1](#thankspitton)</sup>
+```
+# apt-get install libnetcdf_c++-devel
+# apt-get install netcdf-devel
+```
 
 ### MacOSX
 This is were things get interesting. I'll just give my experience with `OsX
@@ -130,4 +141,8 @@ the one in the Blender application folder:
 - - - 
 
 ### Windows
-Not tested yet... You're welcome to do it and tell us how it went! :)
+Not tested yet... You're welcome to go ahead with it and tell us how it went! :)
+
+Just as a side note, from Windows 10 Microsoft has introduced the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), which makes it very easy to compile and install MBDyn under Windows. It should be possible, by also [installing an X server](https://www.pcworld.com/article/3055403/windows/windows-10s-bash-shell-can-run-graphical-linux-applications-with-this-trick.html), to install Blender from the GNU/Linux repos and follow the guides above. Be aware though that we have *not* directly checked this.
+
+<a name="thankspitton">1</a>: Thanks to Stefano Francesco Pitton for the tip.
