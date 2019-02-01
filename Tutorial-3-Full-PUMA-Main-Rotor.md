@@ -358,8 +358,8 @@ new result file and animate the [Blender][4] scene again!
 ### Renders
 Just some images (and soon animations): I simply added some materials to the
 bladed and the rotor head assembly, some lights and a camera, and rendered the
-result. Send me a request [here](mailto:andrea.zanoni@polimi.it) if you're
-interested and I'll share the final .blend file.
+result. Send a request if you're interested and I'll share the final 
+.blend file.
 [![Render of the full rotor][render_full_1]][render_full_1]
 [![Render of the full rotor][render_full_2]][render_full_2]
 [![Render of the rotor head][render_head]][render_head]
