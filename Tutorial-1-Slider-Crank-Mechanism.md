@@ -259,5 +259,5 @@ Happy simulations!
   [aimp]: images/tutorials/slidercrank/sc_blend_ai.png "Blender scene after the automatic import of the MBDyn simulation results"
   [scstl]: images/tutorials/slidercrank/sc_blend_crank.png "Crankshaft .stl mesh imported and scaled"
   [vertssel]: images/tutorials/slidercrank/sc_blend_crank_n1.png "Select vertices on the edge face of crankshaft"
-  [final]: images/tutorials/slidercrank/sc_blend_crank_n2.png "Final configuration of the crank object"
+  [final]: images/tutorials/slidercrank/sc_blend_fin.png "Final configuration of the crank object"
   [anim]: images/tutorials/slidercrank/sc-animation.gif "Animation of the rendered Blender model"
