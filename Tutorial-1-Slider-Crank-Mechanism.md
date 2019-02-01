@@ -207,12 +207,11 @@ You should now have something similar to what is depicted below:
 [![Final configuration of the crank object][final]][final]
 ---
 You can follow similar steps to place the Blender reference frames in the
-correct positions with respect to the meshes. Now we want to assemble the meshes
-and animate them.
+correct positions with respect to the meshes.
 
 ## Assembling the meshes
-
-Let's again start from the crank. Select the first layer, where the empties are
+Now we want to assemble the meshes and animate them. Let's again start 
+from the crank. Select the first layer, where the empties are
 located, and select the `NODE_CRANK` empty object. Hit `Shift + S` and select
 `Cursor to Selected`. Change layer and select the `crank` object. Hit again
 `Shift + S` and this time select `Selection to Cursor`. Now the crank mesh is in
