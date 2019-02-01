@@ -204,7 +204,7 @@ The way I accomplished this is as follows:
 You should now have something similar to what is depicted below:
 
 ---
-[![Final configuration of the crank object][final]][final]
+[![Final configuration of the crank object][crank_final]][crank_final]
 ---
 You can follow similar steps to place the Blender reference frames in the
 correct positions with respect to the meshes.
@@ -259,5 +259,6 @@ Happy simulations!
   [aimp]: images/tutorials/slidercrank/sc_blend_ai.png "Blender scene after the automatic import of the MBDyn simulation results"
   [scstl]: images/tutorials/slidercrank/sc_blend_crank.png "Crankshaft .stl mesh imported and scaled"
   [vertssel]: images/tutorials/slidercrank/sc_blend_crank_n1.png "Select vertices on the edge face of crankshaft"
-  [final]: images/tutorials/slidercrank/sc_blend_fin.png "Final configuration of the crank object"
+  [crank_final]: images/tutorials/slidercrank/sc_blend_crank_n2.png "Final configuration of the crank object"
+  [final]: images/tutorials/slidercrank/sc_blend_fin.png "Complete assembly in Blender scene"
   [anim]: images/tutorials/slidercrank/sc-animation.gif "Animation of the rendered Blender model"
