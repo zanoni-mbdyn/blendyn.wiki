@@ -339,7 +339,7 @@ The last piece that we have to place and parent is the hub mesh, that you can
 find in the `hub.stl` file. The node that represents this rigid body is
 `node_10300`. The procedure is the same as the swashplate and the hinges meshes:
 import the file, scale it, move the local axes to the Geometry axes, rotate it
-to have the `Z` axis pointing upward, select the `node_10300` Object, move the
+to have the `Z` axis pointing upward, select the `node_10100` Object, move the
 cursor to its origin, then move the `hub` Object to the cursor. You should have
 to then move the mesh along the `Z` axis and rotate it about the same axis to
 mate it with the hinges and swashplate meshes: you'll find the correct position
