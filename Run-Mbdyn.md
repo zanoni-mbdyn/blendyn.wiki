@@ -3,8 +3,10 @@
 You have to set the path of the [MBDyn][1] binaries in Blendyn, to run an 
 [MBDyn][1] simulation.
 
-On Ubuntu, open up a new terminal, and type `whereis mbdyn`, which produces
-an output of `mbdyn: /usr/local/mbdyn`. Here `/usr/local/mbdyn/bin` is the installation path.
+On most Unix distributions, if [MBDyn][1] is in your PATH, you can open up 
+a new terminal and type `which mbdyn`, which if you have installed MBDyn
+in the default path gives you `mbdyn: /usr/local/mbdyn/bin/mbdyn`. 
+Here `/usr/local/mbdyn/bin` is the installation path.
 
 Or you could also set the installation through the path navigator in the 
 `Path` field above the `Set Installation Path` button.
