@@ -6,3 +6,6 @@ Yes, you can. Just try to simulate your model anyway: at least the `.log` output
 
 ### Can I visualize all the reference frames in my model?
 Yes, you can. Add the `default output: reference frames` card in the `control data` section of your MBDyn input file. An `.rfm` file will be created when you simulate your model. In Blendyn, you can then load the reference frames through the `MBDyn references` panel in `Scene Properties`.
+
+### Is it possible to work with variable timestep output files?
+Blendyn does not support outputs with variable timestep. It is possible, though, to obtain a (nearly) constant timestep output using the `output meter` card in the `initial value` block of the MBDyn input file together with the `closest next` drive. Please refer to the MBDyn input manual for more details.
