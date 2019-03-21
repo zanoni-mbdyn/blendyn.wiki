@@ -186,7 +186,7 @@ $ cd mbdyn-1.7.3/
 
 You are ready to configure, build, and install the MBDyn package:
 ```
-$ ./configure --enable-netcdf --enable-lapack --prefix=/usr/local
+$ ./configure --enable-netcdf --with-lapack --prefix=/usr/local
 $ make -j4
 # make install
 ```
