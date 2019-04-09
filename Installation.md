@@ -167,19 +167,15 @@ Open WSL and install the required (first `apt install` line) and additional
 ```
 
 Download [MBDyn](https://www.mdbyn.org/) in the Windows environment and move 
-the `.tar.gz` archive in a location where WSL can see it. For example, assuming
-that your user name in WSL is `*linux_username*`, and your username in Windows is
-`*windows_username*`, you can copy it in 
+the `.tar.gz` archive in a location where WSL can see it. For example
 ```
-C:\Users\*windows_username*\AppData\Local\Packages\*distribution_folder*\LocalState\rootfs\home\*linux_username*\Downloads
-```
-where `*distibution_folder*` varies among GNU/Linux distributions. 
-For Ubuntu, it is called `CanonicalGroupLimited.UbuntuonWindows`. 
-
-Now in WSL cd into the above mentioned directory and extract the archive
-(here we will assume that you have downloaded MBDyn version 1.7.3):
-```
+$ mkdir Downloads
 $ cd Downloads/
+$ wget https://www.mbdyn.org/userfiles/downloads/mbdyn-1.7.3.tar.gz
+```
+Please check the version number if you want to download the latest version.
+Now cd into the above mentioned directory and extract the archive:
+```
 $ tar xzvf mbdyn-1.7.3.tar.gz
 $ cd mbdyn-1.7.3/
 ```
