@@ -174,7 +174,7 @@ $ cd Downloads/
 $ wget https://www.mbdyn.org/userfiles/downloads/mbdyn-1.7.3.tar.gz
 ```
 Please check the version number if you want to download the latest version.
-Now cd into the above mentioned directory and extract the archive:
+Now extract the archive:
 ```
 $ tar xzvf mbdyn-1.7.3.tar.gz
 $ cd mbdyn-1.7.3/
