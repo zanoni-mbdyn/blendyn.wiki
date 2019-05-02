@@ -3,9 +3,9 @@ The basic installation of the add-on is very simple. Download the repository as 
 `.zip` file using the **Download ZIP** button at the top right of the repository
 [main page](https://github.com/zanoni-mbdyn/blendyn/). 
 
-> NOTE: please check that the current active branch is "master", and that is the
-> you want to download from, unless you are an MBDyn developer or, in general, 
-> have access to the bleeding edge MBDyn's repository.
+> NOTE: please check that the current active branch is "master": that is the one
+> you want to download, unless you are an MBDyn developer or, in general, 
+> have access to the bleeding edge MBDyn's source code.
 
 In [Blender](http://www.blender.org/), go to `File -> User Preferences -> Add-ons`
 and then click on the `Install from File...` button and locate the `.zip` file
