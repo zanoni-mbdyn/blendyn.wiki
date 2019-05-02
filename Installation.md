@@ -1,4 +1,4 @@
-# Basic Installation
+# Blendyn Installation
 The basic installation of the add-on is very simple. Download the repository as a
 `.zip` file using the **Download ZIP** button at the top right of the repository
 [main page](https://github.com/zanoni-mbdyn/blendyn/). 
