@@ -1,4 +1,8 @@
 ## Basic Installation
+Blendyn is currently only compatible with [Blender](www.blender.org) versions from 
+**2.50** to **2.79**. Il will be ported (hopefully soon) to Blender 2.80, but work
+is still underway toward that goal.
+
 The basic installation of the add-on is very simple. Download the repository as a
 `.zip` file using the **Download ZIP** button at the top right of the repository
 [main page](https://github.com/zanoni-mbdyn/blendyn/). 
