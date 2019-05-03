@@ -1,5 +1,7 @@
 * [Home](https://github.com/zanoni-mbdyn/blendyn/wiki)
 * [Installation](https://github.com/zanoni-mbdyn/blendyn/wiki/Installation)
+  - [Installing MBDyn](https://github.com/zanoni-mbdyn/blendyn/wiki/Install_MBDyn)
+  - [Installing Blendyn](https://github.com/zanoni-mbdyn/blendyn/wiki/Installation)
 * [Basic Usage](https://github.com/zanoni-mbdyn/blendyn/wiki/Basic-Usage)
 * [Elements Import](https://github.com/zanoni-mbdyn/blendyn/wiki/Element-Specific-Import)
 * [Running MBDyn](https://github.com/zanoni-mbdyn/blendyn/wiki/Run-Mbdyn)
