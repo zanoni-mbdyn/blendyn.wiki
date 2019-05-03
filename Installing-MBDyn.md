@@ -1,4 +1,3 @@
-# Installing MBDyn
 ## A Blendyn-friendly configuration
 
 Therefore chances are, if you are here, that you already are an
