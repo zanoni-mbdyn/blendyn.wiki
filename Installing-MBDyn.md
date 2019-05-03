@@ -26,7 +26,7 @@ for the commands.
 Differences with other distributions, as it pertains to this guide,
 are only related to the package manager:
 for example, Arch relies on [pacman](https://www.archlinux.org/pacman/),
-Debian/Ubuntu and OpenSuse on [Apt](https://wiki.debian.org/Apt), Fedora on
+Debian/Ubuntu and OpenSUSE on [Apt](https://wiki.debian.org/Apt), Fedora on
 [dnf](https://fedoraproject.org/wiki/DNF), etc... So the name of the packages
 and the commands might change a bit for you if you do not use Arch, but the
 general procedure remains the same.
