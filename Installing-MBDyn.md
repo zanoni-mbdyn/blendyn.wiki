@@ -21,7 +21,7 @@ in practical terms, MBDyn installation instructions for Debian/Ubuntu**.
 
 In this guide I'll assume that you are working in a GNU/Linux environment. I'll
 use my currently preferred distribution, [Arch](https://www.archlinux.org/)
-(particularly its flavor [Manjaro](https://www.manjaro.org/) ) as a reference
+(particularly its flavor [Manjaro](https://www.manjaro.org/)) as a reference
 for the commands.
 Differences with other distributions, as it pertains to this guide,
 are only related to the package manager:
