@@ -2,7 +2,7 @@
 
 Chances are, if you are here, that you already are an
 [MBDyn](https:://www.mbdyn.org/) user, and thus you don't need to install it.
-This section is here for the convenience of the inexperienced users. It could
+This section was written for the convenience of the inexperienced users. It could
 be also useful to highlight which is the *recommended* [MBDyn](https:://www.mbdyn.org/)
 configuration that allows to get the most out of Blendyn.
 
