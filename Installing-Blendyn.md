@@ -47,6 +47,8 @@ A few optional packages are needed to enable importing
 needed to enable the plotting of [MBDyn](https://www.mbdyn.org/) from the 
 [Blender](https://www.blender.org) interface.
 
+**Using MBDyn NetCDF output with Blendyn is *highly recommended***. 
+
 **Important note:** some bugs have been reported using the latest version of Blendyn
 with Blender 2.76 under Ubuntu. Apparently, the bug is related to Blender code and 
 not Blendyn code, since it doesn't appear in other versions of Blender and neither in
