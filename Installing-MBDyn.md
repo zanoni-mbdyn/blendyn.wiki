@@ -14,7 +14,8 @@ It is compiled from the source code using
 It can be built also on Windows using [MinGW](http://mingw.org/) or, under
 Windows 10, the
 [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about).
-Scroll at the bottom of this page for a complete guide to install both MBDyn and
+Look [here](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows) 
+for a complete guide to install both MBDyn and
 Blendyn under Windows 10 using the WSL. Note that **the same guide contains also,
 in practical terms, MBDyn installation instructions for Debian/Ubuntu**.
 
