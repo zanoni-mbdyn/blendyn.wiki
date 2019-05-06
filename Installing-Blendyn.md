@@ -217,17 +217,17 @@ you would choose `3.5.3`.
 In the Python setup dialog, select `Add Python to environment variables` under
 `Advanced Options`. 
 
+Download and install also GTK3 for Windows, you can find it
+[here](https://github.com/tschoonj/gtk-for-windows-runtime-environment-installer/releases/).
+
 Once Python has been installed, open a `Command Prompt (cmd)` as _Administrator_
 and use `pip` to install the additional packages required to run Blendyn with
-all features enabled:
+all features enabled (if you are not interested in plotting, install only the
+`netCDF4` module):
 ```
 > pip3 install --upgrade setuptools
 > pip3 install netCDF4 pygal cairosvg tinycss lxml cssselect
 ```
-
-Download and install also GTK3 for Windows, you can find it
-[here](https://github.com/tschoonj/gtk-for-windows-runtime-environment-installer/releases/).
-
 Now it is time to set up the Python's path in Windows 10 environmental variables.
 Go to 
 ```
@@ -245,6 +245,11 @@ C:\Program Files\Python35\Scripts
 C:\Program Files\Python35\Tools
 C:\Program Files\Python35\tcl
 ```
+Be aware that these paths can change, based upon the installation settings and 
+your system's configuration. If you want to find the root directory of Python 
+after you installed it, just look at the path pointed by the shortcut that can
+be found by searching for `Python` in the start panel.
+
 Now you can **delete** the `python` folder in the Blender installation directory, 
 which for Blender 2.79 should be
 ```
