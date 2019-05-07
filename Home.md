@@ -6,7 +6,8 @@ Welcome to the **Blendyn** wiki!
 multibody simulation result files.
 
 **Blendyn** was formely known as **mbdyn-blender**: what would have been 
-version 1.5.0 of **mbdyn-blender** was renamed **Blendyn**.
+version 1.5.0 of **mbdyn-blender** was renamed **Blendyn**, and now the
+code is distributed on a "rolling" basis.
 
 **Blendyn** is a [Blender][1] add-on, written in
 Python, that allows to import the output of the
