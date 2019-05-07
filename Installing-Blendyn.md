@@ -271,7 +271,7 @@ If they all run smoothly without errors, the Python 3.5 installation
 and the additional modules have been correctly recognised by Blender.
 
 ### Installing Blendyn
-As usual, download the `.zip` from this repo and install the addon following the
+Download the `.zip` from this repo and install the addon following the
 instructions at the top of this page.
 
 
