@@ -7,7 +7,7 @@ would consist in the `test.mov`, `test.log`, `test.jnt` and `test.out` files,
 and the [NetCDF][3] output in the `test.nc` file, the general procedure to import
 and visualize the model are described in the following sections.
 
-# Step 1: Select the results file
+## Step 1: Select the results file
 From the left toolbar panel, located in the Animation tab of the 3D view area of
 Blender, click on the `Select results file` button and locate the `test.mov` or 
 `test.nc` file of the simulation output. The binary output is recommended, since its
@@ -80,8 +80,7 @@ all generate valid labels. Please notice, though, that at the current state the
 majority of [MBDyn][1] elements is still unsupported for automatic import in 
 [Blender][2].
 
-## Step 4: Add [MBDyn][1] nodes to the [Blender][2] scene automatically 
-## or assign them to existing Blender objects
+## Step 4: Load [MBDyn][1] nodes automatically or assign them to Blender objects
 Once the `.log` file has been loaded, the add-on populates two lists of
 [MBDyn][1] entities in the Properties toolbar of Blender, under the Scene tab.
 
@@ -135,7 +134,7 @@ reproduce the correct visualization.
 This button will create a cloud of vertices from the nodes initial locations. If
 the `Hook vertices to nodes` checkbox is active, then the position of the vertices
 will be *hooked* to those of the [MBDyn][1] nodes, so the vertices will follow the 
-[MBDyn][1] nodes during the animation. This feature is also experimental: it can be
+[MBDyn][1] nodes during the animation. This feature is also **eXperimental**: it can be
 useful when the user wants to have more control in designing its own mesh when importing
 [MBDyn][1] results.
 
@@ -178,7 +177,7 @@ and help debug a possible problem.
 To let the user keep track of all the report messages generated, a `.bylog` file is created
 in the same directory as the results files.
 The same file is also created in the Text Editor buffer in Blender, which you can view by switching
-to the Text Editor context and selecting the corresponding log file from the drop-down menu.
+to the Text Editor context and selecting it in the drop-down menu.
 
 This is how the log messages look.
 
