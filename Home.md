@@ -38,6 +38,17 @@ by a very small group of developers. Therefore, remember
 > *Patience is the calm acceptance that things can happen in a different order
 > than the one you have in mind.* -- David G. Allen
 
+## **Update: August, 2019**
+The porting of **Blendyn** to the new Blender 2.80 API has been completed and is now available
+in the `blender28` branch. If you are an interested user, please try it out! 
+You can find the main **Blendyn** menu in the Sidbar Panel, accesses by pressing the `N` key.
+Please report any bugs in the [Issues](https://github.com/zanoni-mbdyn/blendyn/issues) section.
+
+*Please note that the documentation is currently lagging a little bit behind the latest code,
+especially in the* `blender28` *branch. Basically, you might find some small differences in 
+the addon UI with respect to what is described in the Wiki. The hope is that those differences
+are small enough that they are not show-stoppers! The docs will be updated as soon as possible*
+
   [1]: https://www.blender.org/
   [2]: https://www.mbdyn.org/
   [logo]: images/blendyn_logo_subtitle_big.png "Blendyn: power MBDyn with blender graphics; power blender with MBDyn physics!"
