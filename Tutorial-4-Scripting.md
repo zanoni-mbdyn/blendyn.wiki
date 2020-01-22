@@ -1,0 +1,61 @@
+# Scripting Blendyn
+This is not intended to be a fully-fledged tutorial, but rather a very brief showcase of
+what can be accomplished by writing simple Python scripts that rely on the Blender and
+Blendyn APIs to automate repeated operations when importing MBDyn simulation results. 
+
+A lot of the times, especially when developing models, one finds themself doing the same
+stuff over and over re-importing the model every time something is changed in the MBDyn
+input file. I find myself over and over again starting from scratch, doing a `Standard
+Import`, selecting the nodes, scaling them, then selecting some elements, scaling them,
+etc...
+
+So I decided to write a very simple script that helps me setup my model the way I want it
+to. Here it is: 
+```python
+import bpy
+from mathutils import *
+from math import *
+
+# Import model
+bpy.ops.blendyn.standard_import()
+
+# Scale different elements
+# nodes
+for node in bpy.context.scene.mbdyn.nodes:
+    bpy.data.objects[node.blender_object].scale = Vector((0.1, 0.1, 0.1))
+# bodies
+for elem in bpy.context.scene.mbdyn.elems:
+    if elem.type in ['body','clamp']:
+        bpy.data.objects[elem.blender_object].scale = Vector((0.5, 0.5, 0.5))
+    elif elem.type == 'spherical_hinge':
+        bpy.data.objects[elem.blender_object].scale = Vector((0.3, 0.3, 0.3))
+
+# Assign section to beams
+airfoil = 'NACA 23012 12%'
+path = '/home/me/work/mbdyn/blender/models/naca_sections.blend/Object/'
+bpy.ops.wm.link(directory = path, filename = airfoil)
+naca23012 = bpy.data.objects[airfoil]
+for elem in bpy.context.scene.mbdyn.elems:
+    if elem.type == 'beam3':
+        bpy.data.objects[elem.blender_object].data.bevel_object = naca23012
+
+# Apply new dimensions to all objects
+bpy.ops.object.select_all(action = 'SELECT')
+bpy.ops.object.transform_apply(location = False, rotation = False, scale = True)
+bpy.ops.object.select_all(action = 'DESELECT')
+
+# Collapse the scene outline
+bpy.ops.blendyn.outline_collapse()
+
+```
+I won't go through it here in detail, but I hope you can find it useful!
+
+## Hints and things to keep in mind
+
+1. `bpy.ops.blendyn.` is the root of the Blendyn operators: as always, you can obtain a list
+   of all the operators inside the Blendyn root typing it in the Blender Python console and
+   then using `AUTOCOMPLETE`;
+2. the containers `bpy.context.scene.mbdyn.nodes` and `bpy.context.scene.mbdyn.elems` hold the
+   information about, you guessed it, MBDyn nodes and elements, obtained parsing the `.log` file
+   of the simulation output. 
+    
