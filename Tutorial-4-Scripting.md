@@ -54,11 +54,15 @@ bpy.ops.blendyn.outline_collapse()
 I won't go through it here in detail, but I hope you can find it useful!
 
 ## Hints and things to keep in mind
-
-1. `bpy.ops.blendyn.` is the root of the Blendyn operators: as always, you can obtain a list
+0. the script applies to the Blender 2.8x version of the code, contained as of the time of 
+   writing (January 2020) in the branch `develop`. If you have an older version, please update
+   Blendyn before trying to execute the script;
+1. Blender will print the error messages of Python scripts only in the **system** console, so
+   it is a good idea to start Blender from there each time you are writing a new script;
+2. `bpy.ops.blendyn.` is the root of the Blendyn operators: as always, you can obtain a list
    of all the operators inside the Blendyn root typing it in the Blender Python console and
    then using `AUTOCOMPLETE`;
-2. the containers `bpy.context.scene.mbdyn.nodes` and `bpy.context.scene.mbdyn.elems` hold the
+3. the containers `bpy.context.scene.mbdyn.nodes` and `bpy.context.scene.mbdyn.elems` hold the
    information about, you guessed it, MBDyn nodes and elements, obtained parsing the `.log` file
    of the simulation output. 
     
