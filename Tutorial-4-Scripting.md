@@ -20,15 +20,18 @@ from math import *
 bpy.ops.blendyn.standard_import()
 
 # Scale different elements
+sN = 0.1
+sB = 0.5
+sSH = 0.3
 # nodes
 for node in bpy.context.scene.mbdyn.nodes:
-    bpy.data.objects[node.blender_object].scale = Vector((0.1, 0.1, 0.1))
+    bpy.data.objects[node.blender_object].scale = Vector((sN, sN, sN))
 # bodies
 for elem in bpy.context.scene.mbdyn.elems:
     if elem.type in ['body','clamp']:
-        bpy.data.objects[elem.blender_object].scale = Vector((0.5, 0.5, 0.5))
+        bpy.data.objects[elem.blender_object].scale = Vector((sB, sB, sB))
     elif elem.type == 'spherical_hinge':
-        bpy.data.objects[elem.blender_object].scale = Vector((0.3, 0.3, 0.3))
+        bpy.data.objects[elem.blender_object].scale = Vector((sSH, sSH, sSH))
 
 # Assign section to beams
 airfoil = 'NACA 23012 12%'
