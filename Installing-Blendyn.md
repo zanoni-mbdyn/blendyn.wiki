@@ -1,7 +1,5 @@
 ## Basic Installation
-Blendyn is currently only compatible with [Blender](www.blender.org) versions from 
-**2.50** to **2.79**. Il will be ported (hopefully soon) to Blender 2.80, but work
-is still underway toward that goal.
+Blendyn has been ported to Blender 2.80. Blendyn is currently still compatible with [Blender](www.blender.org) versions from **2.50** to **2.79**, but only bugfixes are now expected in that branch (`blender27`). 
 
 The basic installation of the add-on is very simple. Download the repository as a
 `.zip` file using the **Download ZIP** button at the top right of the repository
@@ -9,7 +7,7 @@ The basic installation of the add-on is very simple. Download the repository as 
 
 > NOTE: please check that the current active branch is "master": that is the one
 > you want to download, unless you are an MBDyn developer or, in general, 
-> have access to the bleeding edge MBDyn's source code.
+> have access to the [bleeding edge MBDyn's source code](https://public.gitlab.polimi.it/DAER/mbdyn/tree/develop).
 
 In [Blender](http://www.blender.org/), go to `File -> User Preferences -> Add-ons`
 and then click on the `Install from File...` button and locate the `.zip` file
