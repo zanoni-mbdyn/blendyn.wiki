@@ -1,5 +1,5 @@
 ## Basic Installation
-Blendyn has been ported to Blender 2.80. Blendyn is currently still compatible with [Blender](www.blender.org) versions from **2.50** to **2.79**, but only bugfixes are now expected in that branch (`blender27`). 
+Blendyn has been ported to Blender 2.80. Blendyn is currently still compatible with [Blender](www.blender.org) versions from **2.50** to **2.79**, but only bugfixes are expected in that branch (`blender27`). 
 
 The basic installation of the add-on is very simple. Download the repository as a
 `.zip` file using the **Download ZIP** button at the top right of the repository
@@ -31,7 +31,7 @@ checkbox on the right.
 
 Additionally, for some elements (like beams, for example) to be 
 visualized correctly, you need to activate the `Auto Run Python Script` 
-option in the `File` tab of the Blender User Preferences, as shown in 
+option in the `File` tab of the Blender User Preferences (or `Save & Load` tab in Blender 2.8), as shown in 
 the picture below.
 
 ---
@@ -53,9 +53,19 @@ not Blendyn code, since it doesn't appear in other versions of Blender and neith
 the same version on a different platform (our test case was Blender 2.76 on Mac OsX). 
 In this cases, a possible solution is to install a different version of Blender using 
 precompiled binaries available on the [Blender website](https://www.blender.org). 
-To use the system standard Python intallation with a Blender pre-compiled binary, 
+To use the system standard Python installation with a Blender pre-compiled binary, 
 you can follow [these instructions](https://docs.blender.org/api/current/info_tips_and_tricks.html#bundled-python-extensions). Be sure to download a version of Blender that is designed to use the
 same Python version that is available on your system.
+
+**Update on installing Python packages with a precompiled Blender:**
+In that case you need to install Blendyn's required or optional Python packages in the bundled Python that comes with Blender. To do so, you can proceed with the following commands, adapting and running them from your Blender's installation root directory:
+
+`./2.81/python/bin/python3.7m -m ensurepip`
+
+`./2.81/python/bin/python3.7m -m pip install netCDF4`
+
+...and so on for other desired Python packages.
+
 
 ## GNU/Linux
 ### Fedora
