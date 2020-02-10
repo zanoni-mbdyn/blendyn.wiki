@@ -96,8 +96,8 @@ to scene` triggers the spawning of a Blender object for each node in the list,
 of the type selected in the dropdown menu next to `Import node as:`. The
 default is an `Empty` of type `Arrows`. The position orientation of object will
 match the initial position and orientation the node itself as found in the
-`.log` file. By default, the `Add nodes to scene button will import all the nodes
-in the list`, but its behavior can be modified by setting the first and last node
+`.log` file. By default, the `Add nodes to scene` button will import all the nodes
+in the list, but its behavior can be modified by setting the first and last node
 to import, in the two sliders above the button.
 
 The second list contains the elements found in the `.log` file and recognised by
