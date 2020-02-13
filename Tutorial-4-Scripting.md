@@ -66,3 +66,32 @@ I won't go through it here in detail, but I hope you can find it useful!
    information about, you guessed it, MBDyn nodes and elements, obtained parsing the `.log` file
    of the simulation output. 
     
+
+Another approach to scripting Blendyn is to save your Python file in the addons directory of your Blender installation. This allows you to quickly call the script from the Blender console without having to copy and paste your commands.
+
+Let's say that you always want to load the same results file, standard import it, and animate it with a specific frequency. Then you could write a Python module file and save it in `~/.config/blender/2.81/scripts/addons/mbd.py`
+```python
+import bpy
+from mathutils import *
+from math import *
+
+def new():
+	bpy.ops.wm.open_mainfile(filepath="/home/louis/8TB/Humboldt/Assembly/MBDvisualization.blend")
+
+
+def imp():
+	mbs=bpy.context.scene.mbdyn
+	mbs.file_path='/home/your/path/to/results/'
+	mbs.file_basename='resultsFileNameRoot'
+	mbs.use_netcdf=1
+	bpy.ops.blendyn.read_mbdyn_log_file()
+	bpy.ops.blendyn.standard_import()
+	mbs.load_frequency=1
+	bpy.ops.blendyn.set_motion_paths()
+```
+You can then import it and run its function from Blender's Python console as such:
+```python
+import mbd
+mbd.imp()
+```
+Note, however, that the `mbd.new()` call or creating a new file will reset the imported modules and thus the "mbd" module must be newly imported for each new file.
