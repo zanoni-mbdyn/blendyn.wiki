@@ -26,7 +26,7 @@ sSH = 0.3
 # nodes
 for node in bpy.context.scene.mbdyn.nodes:
     bpy.data.objects[node.blender_object].scale = Vector((sN, sN, sN))
-# bodies
+# elements
 for elem in bpy.context.scene.mbdyn.elems:
     if elem.type in ['body','clamp']:
         bpy.data.objects[elem.blender_object].scale = Vector((sB, sB, sB))
