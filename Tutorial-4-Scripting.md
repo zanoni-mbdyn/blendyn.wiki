@@ -76,7 +76,7 @@ from mathutils import *
 from math import *
 
 def new():
-	bpy.ops.wm.open_mainfile(filepath="/home/louis/8TB/Humboldt/Assembly/MBDvisualization.blend")
+	bpy.ops.wm.open_mainfile(filepath="/your/blendyn/default/file.blend")
 
 
 def imp():
