@@ -1,5 +1,7 @@
 ## Basic Installation
-Blendyn has been ported to Blender 2.80. Blendyn is currently still compatible with [Blender](www.blender.org) versions from **2.50** to **2.79**, but only bugfixes are expected in that branch (`blender27`). 
+Blendyn has been ported to Blender 2.80. Blendyn is currently still compatible with [Blender](www.blender.org) versions from **2.50** to **2.79**, through the code in the branch `blendyn27`.
+Be careful though, that only occasional bugfixes will be applied in that branch, 
+as the main development will be carried out in the `devel` and `master` branches. 
 
 The basic installation of the add-on is very simple. Download the repository as a
 `.zip` file using the **Download ZIP** button at the top right of the repository
