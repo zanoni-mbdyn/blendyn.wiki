@@ -11,11 +11,12 @@ The basic installation of the add-on is very simple. Download the repository as 
 > you want to download, unless you are an MBDyn developer or, in general, 
 > have access to the [bleeding edge MBDyn's source code](https://public.gitlab.polimi.it/DAER/mbdyn/tree/develop).
 
-In [Blender](http://www.blender.org/), go to `File -> User Preferences -> Add-ons`
-and then click on the `Install from File...` button and locate the `.zip` file
-that you have downloaded. The add-on will be shown under the `Animation`
-category. You will have to activate it in the usual way, by clicking on the
-checkbox on the right.
+In [Blender](http://www.blender.org/), go to 
+`Edit` -> `Preferences` -> `Add-ons` -> `Install`
+(`File -> User Preferences -> Add-ons`->`Install from File...` for Blender 2.7x)
+and locate the `.zip` file that you have downloaded. The add-on will be shown 
+under the `Physics`category. You will have to activate it in the usual way, 
+by clicking on the checkbox on the right.
 
 > If, upon the activation of the add-on, complaints that the `numpy` package
 > is not installed, please follow the instructions below to install `pip`, if
@@ -32,9 +33,9 @@ checkbox on the right.
 ---
 
 Additionally, for some elements (like beams, for example) to be 
-visualized correctly, you need to activate the `Auto Run Python Script` 
-option in the `File` tab of the Blender User Preferences (or `Save & Load` tab in Blender 2.8), as shown in 
-the picture below.
+visualized correctly, you need to activate the `Auto Run Python Scripts` 
+option in the `Save & Load` tab of the Blender User Preferences (or 
+`File` tab in Blender 2.7x), as shown in the picture below.
 
 ---
 ![User preferences panel of Blender -- File tab](images/blender_user_pref_2.png)
