@@ -96,7 +96,10 @@ to the error messages, as you should always do :)
 
 ### Ubuntu and OpenSuse
 The procedure is similar to the Fedora one. Again, this assumes that you have
-installed Blender *from the distribution repos*. Install
+installed Blender *from the distribution repos*.
+On **Ubtuntu 20.04**, you can directly install all the required packages from the package manager without resorting to pip using the following command: `# apt install python3-netcdf4 python3-pygal python3-cairosvg python3-tinycss python3-lxml python3-cssselect`. Alternatively,
+
+Install
 [pip](https://pypi.python.org/pypi/pip) if it is not installed yet
 ```
 # apt-get install python3-pip
