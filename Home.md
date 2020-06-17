@@ -24,16 +24,10 @@ a post-processor, but the goal is to make it as useful as possible also during
 the model definition phase.
 
 Viewed from the perspective of the [Blender][1] user, **Blendyn** is an add-on
-that provides the ability to animate a 3D model in a totally physics-based way,
-provided one has a strong motivation in learning how to build an [MBDyn][2]
-model for this purpose :)
+that provides the ability to animate a 3D model in a totally physics-based way.
 
-Please note that in the current state, the add-on is not complete,
-especially regarding the visualization of [MBDyn][2]
-*elements*, i.e. algebraic joint, deformable components,
-aerodynamic/hydraulic/electrical systems, and so on. Any feedback, help, feature
-request is welcomed but please be aware that the project is currently maintained
-by a very small group of developers. Therefore, remember
+Please be aware that the project is currently maintained by a very small group 
+of developers. Therefore, remember
 
 > *Patience is the calm acceptance that things can happen in a different order
 > than the one you have in mind.* -- David G. Allen
