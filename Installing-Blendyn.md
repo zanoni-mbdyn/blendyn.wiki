@@ -92,8 +92,8 @@ you can follow [these instructions](https://docs.blender.org/api/current/info_ti
 same Python version that is available on your system.
 
 
-# Optional Packages [WARNING: outdated info since August 2020]
-
+# Optional Packages 
+## [WARNING: outdated info since August 2020]
 > **WARNING!** this section is outdated since August 2020, when the Python packages
 > management system described in the previous section has been introduced, making it much
 > easier to cope with additional Blendyn dependencies. It is left here for legacy, mainly
