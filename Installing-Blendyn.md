@@ -5,7 +5,7 @@ as the main development will be carried out in the `devel` and `master` branches
 
 The basic installation of the add-on is very simple. Download the repository as a
 `.zip` file using the **Download ZIP** button at the top right of the repository
-[main page](https://github.com/zanoni-mbdyn/blendyn/). 
+[main page](https://github.com/zanoni-mbdyn/blendyn/), under the **Code** menu. 
 
 > NOTE: please check that the current active branch is "master": that is the one
 > you want to download, unless you are an MBDyn developer or, in general, 
@@ -41,16 +41,47 @@ option in the `Save & Load` tab of the Blender User Preferences (or
 ![User preferences panel of Blender -- File tab](images/blender_user_pref_2.png)
 ---
 
-# Optional Packages 
-A few optional packages are needed to enable importing
-[MBDyn](https://www.mdbyn.org/) results in
-[NetCDF](http://www.unidata.ucar.edu/software/netcdf/) format, which in turn is
-needed to enable the plotting of [MBDyn](https://www.mbdyn.org/) from the 
-[Blender](https://www.blender.org) interface.
+# Optional Packages
 
-**Using MBDyn NetCDF output with Blendyn is *highly recommended***. 
+A few optional Python packages are needed to enable some additional features in 
+Blendyn:
+  * the `netcdf4` package is needed to import [MBDyn](https://www.mdbyn.org/) 
+  results in [NetCDF](http://www.unidata.ucar.edu/software/netcdf/) format
+  * the `pygal` and `cairosvg` packages are needed to enable the plotting 
+  of [MBDyn](https://www.mbdyn.org/) output from the 
+  [Blender](https://www.blender.org) UI
+  * the `psutil` package is needed to enable running 
+  [MBDyn](https://www.mdbyn.org/) from the [Blender](https://www.blender.org) UI
+ 
+Blendyn depends also on `numpy`, which should be bundled in recent
+[Blender](https://www.blender.org) versions, but may be missing on some platforms. 
 
-**Important note:** some bugs have been reported using the latest version of Blendyn
+In the current version, Blendyn is equipped with an automatic system to check for the
+presence of the packages required by the additional features, and install them. The panel
+is accessed through the Blendyn addon section in the `Edit` -> ` Preferences` -> `Add-ons`
+[Blender](https://www.blender.org) menu.
+
+Below the Blendyn info, a `Preferences` section, dedicated to optional features, is
+displayed:
+
+---
+![User preferences panel of Blender -- Addon Preferences](images/blender_user_pref_3.png)
+---
+
+if the packages required by an additional feature are missing, an `Install dependencies`
+button is displayed at the end of the related block. Clicking on it will result in Blendyn
+checking for and, if needed, installing [pip](https://packaging.python.org/key_projects/#pip)
+and using it to install the required packages. The latter will be installed in the
+`modules` folder aside of Blender user addons folder (e.g., for GNU/Linux systems,
+`/home/user/.config/blender/v.vv/scripts/addons/modules`, where `v.vv` is the installed
+Blender version).
+
+If the packages are found, the `Install dependencies` button is hidden and a checkmark
+appears next to the Python packages names.
+
+**NOTE 1: Using MBDyn NetCDF output with Blendyn is *highly recommended***. 
+
+**NOTE 2:** some bugs have been reported using the latest version of Blendyn
 with Blender 2.76 under Ubuntu. Apparently, the bug is related to Blender code and 
 not Blendyn code, since it doesn't appear in other versions of Blender and neither in
 the same version on a different platform (our test case was Blender 2.76 on Mac OsX). 
@@ -60,17 +91,8 @@ To use the system standard Python installation with a Blender pre-compiled binar
 you can follow [these instructions](https://docs.blender.org/api/current/info_tips_and_tricks.html#bundled-python-extensions). Be sure to download a version of Blender that is designed to use the
 same Python version that is available on your system.
 
-**Update on installing Python packages with a precompiled Blender:**
-In that case you need to install Blendyn's required or optional Python packages in the bundled Python that comes with Blender. To do so, you can proceed with the following commands, adapting and running them from your Blender's installation root directory:
 
-```
-$ ./2.81/python/bin/python3.7m -m ensurepip
-$ ./2.81/python/bin/python3.7m -m pip install netCDF4
-```
-
-...and so on for other desired Python packages.
-
-
+# Optional Packages [WARNING: outdated info since August 2020]
 ## GNU/Linux
 ### Fedora
 Just install Blender from the repos (This is **important**, as the Blender
