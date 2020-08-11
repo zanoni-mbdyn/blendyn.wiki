@@ -93,6 +93,12 @@ same Python version that is available on your system.
 
 
 # Optional Packages [WARNING: outdated info since August 2020]
+
+> **WARNING** this section is outdated since August 2020, when the Python packages
+> management system described in the previous section has been introduced, making it much
+> easier to cope with additional Blendyn dependencies. It is left here for legacy, mainly
+> for Blender 2.7x users.
+
 ## GNU/Linux
 ### Fedora
 Just install Blender from the repos (This is **important**, as the Blender
