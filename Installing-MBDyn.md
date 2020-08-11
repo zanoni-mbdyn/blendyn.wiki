@@ -42,19 +42,26 @@ In Arch, you can install both with
 
 > Please note that in all the terminal code listed in this page, the
 > `$` prefix indicates commands to be issued as normal-user, while the
-> `#` prefix indicates that normally superuser privileges are needed.
+> `#` prefix indicates that superuser privileges are needed.
 
-Now you are ready to download MBDyn:
+Now you are ready to download the MBDyn code: head over to the Gitlab 
+repository page at [https://public.gitlab.polimi.it/DAER/mbdyn](https://public.gitlab.polimi.it/DAER/mbdyn).
+Dowload the repository code with the download button (left of the blue
+`Clone` button). It is recommended to first switch to the **develop** 
+branch, in order to obtain the most recent code. Download and extract the
+archive, and cd into the MBDyn directory:
+
 ```
-$ wget https://www.mbdyn.org/userfiles/downloads/mbdyn-1.7.3.tar.gz
+$ tar -xzf mbdyn-develop.tar.gz
+$ cd mbdyn-develop/
 ```
-extract the archive and cd to the directory that is created:
+You first have to execute the `bootstrap.sh` script, to generate the 
+configure script
 ```
-$ tar xzvf mbdyn-1.7.3.tar.gz
-$ cd mbdyn-1.7.3/
+& sh bootstrap.sh
 ```
-Now you need to configure the package, using the `configure` script that
-is found in the root of the source code
+Now you need to configure the package, using the just created 
+`configure` script, that is found in the root of the source code
 ```
 $ ./configure --prefix=/usr/local
 ```
@@ -143,39 +150,30 @@ at least enable the binary
 ([NetCDF](https://www.unidata.ucar.edu/software/netcdf/))
 output feature of MBDyn.
 This is accomplished by installing the NetCDF/C++ library.
-Currently (although that should change quickly), MBDyn relies on version 3 of
-the NetCDF interface, which is now referred to as legacy in most GNU/Linux
-packages.
 
-To install it in Arch, either you build it directly from
-[source](https://www.unidata.ucar.edu/downloads/netcdf/index.jsp)
-or you can install this convenient
-[AUR package](https://aur.archlinux.org/packages/netcdf-cxx-legacy/)
-. In the second case, just clone the AUR repository and call
-`makepkg -si` in the root folder
-
+The related packages in Arch are the `netcdf` and `netcdf-cxx` 
+packages:
 ```
-$ git https://aur.archlinux.org/netcdf-cxx-legacy.git
-$ cd netcdf-cxx-legacy
-$ makepkg -si
+# pacman -S netcdf netcdf-cxx
 ```
-
 If you use a different distribution, keep in mind that often
 library packages are available in two versions: one without
 [headers](https://it.wikipedia.org/wiki/Header_file), the other
 with the headers, usually having a name containing a suffix `dev`
 or `devel`. This is not the case in Arch: all the Arch packages
-contain header files (and are therefore directly suitable to be
+contain header files (and are therefore directly available to be
 linked by software that is compiled from source).
 
 Once the NetCDF library has been installed, get back to the MBDyn
 folder and re-configure the package. If you want to force a check
 for the NetCDF library, use the following command:
 ```
-$ ./configure --enable-netcdf=yes --prefix=/usr/local
+$ ./configure --with-netcdf=[legacy|netcdf4] --prefix=/usr/local
 ```
-the `--enable-netcdf=yes` switch will force `configure` to raise an
-error if NetCDF is not found properly.
+the `--with-netcdf=[legacy|netcdf4]` switch will force `configure` to raise an
+error if NetCDF is not found properly. Use `legacy` or `netcdf4` depending on
+the version that you installed in your distribution. In the present
+case, that would be `netcdf4`.
 
 After the configure step, you should re-build the package with `make`
 and install it with `make install`. Be aware that is not necessary to
@@ -184,8 +182,8 @@ other optional libraries before making the first configuration.
 
 ### Eigenanalysis support - LAPACK
 If you are interested in performing eigenanalyses in MBDyn and visualize the
-eigensolutions (i.e. the vibration modes) in Blendyn, you need to install
-one of the libarries that MBDyn relies on for this particular problem.
+eigensolutions (i.e., the vibration modes) in Blendyn, you need to install
+one of the libraries that MBDyn relies on for this particular problem.
 
 The recommended one is [LAPACK](http://www.netlib.org/lapack/). You can
 install it in Arch with
