@@ -1,4 +1,4 @@
-* [Home](https://github.com/zanoni-mbdyn/blendyn/wiki)
+* [Home](Home)
 * [Installation](Installation)
   - [Installing MBDyn](Installing-MBDyn)
   - [Installing Blendyn](Installing-Blendyn)
