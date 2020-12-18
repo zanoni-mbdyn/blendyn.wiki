@@ -209,8 +209,10 @@ Open WSL and install the required (first `apt install` line) and additional
 ```
 # apt update
 # apt install make gcc g++ gfortran
-# apt install liblapack-dev libnetcdf-dev libnetcdf-cxx-legacy-dev
+# apt install liblapack-dev libnetcdf-dev [ libnetcdf-cxx-legacy-dev | libnetcdf-c++4 ]
 ```
+meaning that you can either install `libnetcdf-cxx-legacy-dev` or `libnetcdf-c++4`, as
+[MBDyn](https://www.mdbyn.org/) now supports both. 
 
 Download [MBDyn](https://www.mdbyn.org/) in the Windows environment and move 
 the `.tar.gz` archive in a location where WSL can see it. For example
@@ -266,7 +268,7 @@ all features enabled (if you are not interested in plotting, install only the
 `netCDF4` module):
 ```
 > pip3 install --upgrade setuptools
-> pip3 install netCDF4 pygal cairosvg tinycss lxml cssselect
+> pip3 install numpy netCDF4 pygal cairosvg tinycss lxml cssselect
 ```
 Now it is time to set up the Python's path in Windows 10 environmental variables.
 Go to 
@@ -321,4 +323,4 @@ instructions at the top of this page.
 ```
 _<a name="thankspitton">1</a>: Thanks to Stefano Francesco Pitton for the tip._
 
-_<a name="thankssurra">2</a>: Kindly sponsored by Jacopo Surra._
+_<a name="thankssurra">2</a>: The original version of this guide was kindly sponsored by Jacopo Surra._
