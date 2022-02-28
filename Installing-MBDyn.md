@@ -32,10 +32,12 @@ and the commands might change a bit for you if you do not use Arch, but the
 general procedure remains the same.
 
 The basic packages needed to be able to compile MBDyn are
-[GNU's autotools](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html)
+[GNU's autotools](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html),
+[GNU's autoconf](https://www.gnu.org/software/autoconf/autoconf.html),
+[GNU's libtool](https://www.gnu.org/software/libtool/),
 and a fortran compiler, for example [gfortran](https://gcc.gnu.org/fortran/).
 
-In Arch, you can install both with
+In Arch, you can install all of them  with
 ```
 # pacman -S base-devel gcc-fortran
 ```
@@ -168,9 +170,9 @@ Once the NetCDF library has been installed, get back to the MBDyn
 folder and re-configure the package. If you want to force a check
 for the NetCDF library, use the following command:
 ```
-$ ./configure --with-netcdf=[legacy|netcdf4] --prefix=/usr/local
+$ ./configure --enable-netcdf=[legacy|netcdf4] --prefix=/usr/local
 ```
-the `--with-netcdf=[legacy|netcdf4]` switch will force `configure` to raise an
+the `--enable-netcdf=[legacy|netcdf4]` switch will force `configure` to raise an
 error if NetCDF is not found properly. Use `legacy` or `netcdf4` depending on
 the version that you installed in your distribution. In the present
 case, that would be `netcdf4`.
@@ -233,7 +235,7 @@ support, installing MBDyn in a folder that is already in the system's `PATH`,
 after having installed the related libraries listed in the previous sections
 just use
 ```
-$ ./configure --prefix=/usr/local --with-netcdf=yes --with-lapack=yes \
+$ ./configure --prefix=/usr/local --enable-netcdf=yes --with-lapack=yes \
   --with-module=muscles --enable-runtime-loading
 ```
 and then if all goes smoothly build (`make`) and install (`make install`) the
