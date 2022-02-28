@@ -6,21 +6,28 @@ This section was written for the convenience of the inexperienced users. It coul
 be also useful to highlight which is the *recommended* [MBDyn](https:://www.mbdyn.org/)
 configuration that allows to get the most out of Blendyn.
 
+### TL;DR Links
+  - [MacOSX (tested on 10.15.7) installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows) (eXperimental: YMMV, greatly)
+  - [Windows [>=10] installation guide](#macosx)
+  - [GNU/Linux [Ubuntu] installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows) (same as before: what you do in the WSL is what you would do in an Ubuntu terminal)
+  - GNU/Linux [Arch] installation guide: follow along...
+
 ## MBDyn pre-requisites
 [MBDyn](https:://www.mbdyn.org/) is a software that is designed and developed
 mostly by people using GNU/Linux and it is distributed only in source code form.
 It is compiled from the source code using
 [GNU's autotools](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html).
 It can be built also on Windows using [MinGW](http://mingw.org/) or, under
-Windows 10, the
-[Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about).
+Windows 10 and above, the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about).
 Look [here](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows) 
-for a complete guide to install both MBDyn and
-Blendyn under Windows 10 using the WSL. Note that **the same guide contains also,
-in practical terms, MBDyn installation instructions for Debian/Ubuntu**.
+for a complete guide to install both MBDyn and Blendyn under Windows 10 using the WSL. 
+Note that **the same guide contains also, in practical terms, MBDyn installation 
+instructions for Debian/Ubuntu**.
 
-In this guide I'll assume that you are working in a GNU/Linux environment. I'll
-use my currently preferred distribution, [Arch](https://www.archlinux.org/)
+If you are looking to install MBDyn on 
+
+In this guide I'll assume that you are working in a GNU/Linux environment.
+I'll use my currently preferred distribution, [Arch](https://www.archlinux.org/)
 (particularly its flavor [Manjaro](https://www.manjaro.org/)) as a reference
 for the commands.
 Differences with other distributions, as it pertains to this guide,
@@ -240,3 +247,75 @@ $ ./configure --prefix=/usr/local --enable-netcdf=yes --with-lapack=yes \
 ```
 and then if all goes smoothly build (`make`) and install (`make install`) the
 package, as usual.
+
+## MacOsX
+
+What follows is an eXperimental guide to install [MBDyn](https://www.mbdyn.org/) in a
+MacOsX environment. It is based on my experience in building and installing MBDyn on a
+rather outdated machine, running OsX 10.15.7 and I don't currently have access to most
+recent version of the OS. Therefore, be careful that with different versions of OsX YMMV,
+greatly. 
+
+These are the steps I've followed to compile MBDyn with [LAPACK](http://www.netlib.org/lapack/),
+([NetCDF](https://www.unidata.ucar.edu/software/netcdf/)), [GiNaC](https://www.ginac.de/),
+[Suitesparse](https://people.engr.tamu.edu/davis/suitesparse.html) and runtime-loadable
+modules support. 
+
+This is the procedure that works for me:
+  1. install [Homebrew](https://docs.brew.sh/Installation)
+  2. install the following casks:
+  ```
+  $ brew install autoconf automake gcc ginac libtool m4 netcdf openblas suite-sparse
+  ```
+  3. clone the mbdyn repository and switch to the `develop` branch:
+  ```
+  $ git clone https://public.gitlab.polimi.it/DAER/mbdyn.git
+  $ cd mbdyn/
+  $ git checkout develop
+  ```
+  4. **IMPORTANT** replace `libtoolize` with `glibtoolize` in the following files in the
+  [MBDyn](https://www.mbdyn.org/) tree: 
+  ```
+  $ bootstrap.sh
+  $ n2m/bootstrap.sh
+  ```
+  5. generate the configure scripts (from the [MBDyn](https://www.mbdyn.org/) tree root
+  directory, i.e. the `mbdyn/` directory in which the repository was cloned at step 3. :
+  ```
+  $ sh bootstrap.sh
+  ```
+  6. move outside of the `mbdyn/` directory and make a new directory for the build, for
+  example called (you guessed it) `build`
+  ```
+  $ cd .. 
+  $ mkdir build/
+  $ cd build/
+  ```
+  7. from the `build/` directory, configure [MBDyn](https://www.mbdyn.org/), setting all
+  required options to select the C/C++ compiler (`CC`,`CXX`), the C/C++ preprocessor
+  (`CPPFLAGS`), the linker (`LDFLAGS`), pkgconfig (`PKG_CONFIG_PATH`) and adding the
+  modules (if any) you want to compile
+  ```
+  $ CC=/usr/local/bin/gcc-11 CXX=/usr/local/bin/g++-11 CPPFLAGS="-I/usr/local/include -I/usr/include/suitesparse" LDFLAGS="-L/usr/lib -L/usr/local/lib -lsuitesparseconfig" PKG_CONFIG_PATH=/usr/local/lib/pkgconfig SRCDIR=../mbdyn/ ../mbdyn/configure --with-module="muscles hid hfelem"
+  ```
+  8. if everything goes smoothly, build the package
+  ```
+  $ make -j4
+  ```
+  9. if everything goes smoothly again, install [MBDyn](https://www.mbdyn.org/)
+  ```
+  # make install
+  ```
+  10. add the [MBDyn](https://www.mbdyn.org/) binaries folder to the system's
+  `PATH`:
+  ```
+  $ echo "export PATH=\${PATH}:/usr/local/mbdyn/bin" >> $HOME/.bash_profile
+  ```
+  11. test that you can call [MBDyn](https://www.mbdyn.org/) now, after sourcing the
+  modified `.bash_profile` configuration:
+  ```
+  $ . $HOME/.bash_profile
+  $ mbdyn -v
+  ```
+  
+
