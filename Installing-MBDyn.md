@@ -265,7 +265,7 @@ This is the procedure that works for me:
   1. install [Homebrew](https://docs.brew.sh/Installation)
   2. install the following casks:
   ```
-  $ brew install autoconf automake gcc ginac libtool m4 netcdf openblas suite-sparse
+  $ brew install autoconf automake ginac libtool m4 netcdf openblas suite-sparse
   ```
   3. clone the mbdyn repository and switch to the `develop` branch:
   ```
@@ -273,11 +273,11 @@ This is the procedure that works for me:
   $ cd mbdyn/
   $ git checkout develop
   ```
-  4. **IMPORTANT** replace `libtoolize` with `glibtoolize` in the following files in the
-  [MBDyn](https://www.mbdyn.org/) tree: 
+  4. **IMPORTANT** we will create a symbolic link to use GNU's Libtool (`glibtool`) instead 
+  of the default XCode one during the [MBDyn](https://www.mbdyn.org/) build (remember to 
+  issue this command as superuser, for example preceding it with `sudo`):
   ```
-  $ bootstrap.sh
-  $ n2m/bootstrap.sh
+  # ln -s /usr/local/bin/glibtool /usr/local/bin/libtool
   ```
   5. generate the configure scripts (from the [MBDyn](https://www.mbdyn.org/) tree root
   directory, i.e. the `mbdyn/` directory in which the repository was cloned at step 3. :
@@ -292,17 +292,17 @@ This is the procedure that works for me:
   $ cd build/
   ```
   7. from the `build/` directory, configure [MBDyn](https://www.mbdyn.org/), setting all
-  required options to select the C/C++ compiler (`CC`,`CXX`), the C/C++ preprocessor
-  (`CPPFLAGS`), the linker (`LDFLAGS`), pkgconfig (`PKG_CONFIG_PATH`) and adding the
-  modules (if any) you want to compile
+  required options for the C/C++ preprocessor (`CPPFLAGS`), the linker (`LDFLAGS`), 
+  pkgconfig (`PKG_CONFIG_PATH`) and adding the modules (if any) you want to compile
   ```
-  $ CC=/usr/local/bin/gcc-11 CXX=/usr/local/bin/g++-11 CPPFLAGS="-I/usr/local/include -I/usr/include/suitesparse" LDFLAGS="-L/usr/lib -L/usr/local/lib -lsuitesparseconfig" PKG_CONFIG_PATH=/usr/local/lib/pkgconfig SRCDIR=../mbdyn/ ../mbdyn/configure --with-module="muscles hid hfelem"
+  $ CXXFLAGS="--std=c++14" CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib -lsuitesparseconfig" PKG_CONFIG_PATH=/usr/local/lib/pkgconfig ../mbdyn/configure --with-module="muscles hid hfelem" --enable-Werror=no
   ```
   8. if everything goes smoothly, build the package
   ```
   $ make -j4
   ```
-  9. if everything goes smoothly again, install [MBDyn](https://www.mbdyn.org/)
+  9. if everything goes smoothly again, install [MBDyn](https://www.mbdyn.org/) (again
+  with `sudo` or your preferred way to gain elevated privileges)
   ```
   # make install
   ```
@@ -316,6 +316,10 @@ This is the procedure that works for me:
   ```
   $ . $HOME/.bash_profile
   $ mbdyn -v
+
+  MBDyn -  Multibody Dynamics develop
+  configured on Mar  1 2022  at 16:03:11
+  MBDyn terminated normally
   ```
   
 
