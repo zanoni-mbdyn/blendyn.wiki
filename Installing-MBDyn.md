@@ -265,7 +265,7 @@ This is the procedure that works for me:
   1. install [Homebrew](https://docs.brew.sh/Installation)
   2. install the following casks:
   ```
-  $ brew install autoconf automake ginac libtool m4 netcdf openblas suite-sparse
+  $ brew install autoconf automake ginac libtool m4 netcdf openblas suite-sparse lapack
   ```
   3. clone the mbdyn repository and switch to the `develop` branch:
   ```
@@ -320,6 +320,11 @@ This is the procedure that works for me:
   MBDyn -  Multibody Dynamics develop
   configured on Mar  1 2022  at 16:03:11
   MBDyn terminated normally
+  ```
+  12. **IMPORTANT** remove the symbolic link that we created earlier (superuser privileges
+  needed also here):
+  ```
+  # rm /usr/local/bin/libtool
   ```
   
 
