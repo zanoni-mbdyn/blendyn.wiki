@@ -208,7 +208,7 @@ Open WSL and install the required (first `apt install` line) and additional
 (second `apt install` line) packages for MBDyn:
 ```
 # apt update
-# apt install make gcc g++ gfortran
+# apt install autoconf make gcc g++ gfortran
 # apt install liblapack-dev libnetcdf-dev [ libnetcdf-cxx-legacy-dev | libnetcdf-c++4-dev ]
 ```
 meaning that you can either install `libnetcdf-cxx-legacy-dev` or `libnetcdf-c++4-dev`, as
