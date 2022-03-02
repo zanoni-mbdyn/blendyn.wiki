@@ -221,6 +221,10 @@ $ git clone https://public.gitlab.polimi.it/DAER/mbdyn.git
 $ cd mbdyn/
 $ git checkout develop
 ```
+Generate the configure scripts:
+```
+$ sh bootstrap.sh
+```
 You are now ready to configure, build, and install the MBDyn package:
 ```
 $ ./configure --enable-netcdf --with-lapack --prefix=/usr/local
