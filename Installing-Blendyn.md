@@ -209,26 +209,19 @@ Open WSL and install the required (first `apt install` line) and additional
 ```
 # apt update
 # apt install make gcc g++ gfortran
-# apt install liblapack-dev libnetcdf-dev [ libnetcdf-cxx-legacy-dev | libnetcdf-c++4 ]
+# apt install liblapack-dev libnetcdf-dev [ libnetcdf-cxx-legacy-dev | libnetcdf-c++4-dev ]
 ```
-meaning that you can either install `libnetcdf-cxx-legacy-dev` or `libnetcdf-c++4`, as
+meaning that you can either install `libnetcdf-cxx-legacy-dev` or `libnetcdf-c++4-dev`, as
 [MBDyn](https://www.mdbyn.org/) now supports both. 
 
-Download [MBDyn](https://www.mdbyn.org/) in the Windows environment and move 
-the `.tar.gz` archive in a location where WSL can see it. For example
+Download [MBDyn](https://www.mdbyn.org/), cloning it from the Gitlab repository 
+(install git if needed before cloning)
 ```
-$ mkdir Downloads
-$ cd Downloads/
-$ wget https://www.mbdyn.org/userfiles/downloads/mbdyn-1.7.3.tar.gz
+$ git clone https://public.gitlab.polimi.it/DAER/mbdyn.git
+$ cd mbdyn/
+$ git checkout develop
 ```
-Please check the version number if you want to download the latest version.
-Now extract the archive:
-```
-$ tar xzvf mbdyn-1.7.3.tar.gz
-$ cd mbdyn-1.7.3/
-```
-
-You are ready to configure, build, and install the MBDyn package:
+You are now ready to configure, build, and install the MBDyn package:
 ```
 $ ./configure --enable-netcdf --with-lapack --prefix=/usr/local
 $ make -j4
