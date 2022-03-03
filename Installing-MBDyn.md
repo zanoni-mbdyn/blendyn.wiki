@@ -326,6 +326,7 @@ This is the procedure that works for me:
   needed also here):
   ```
   # rm /usr/local/bin/libtool
+  # rm /usr/local/bin/libtoolize
   ```
   
 
