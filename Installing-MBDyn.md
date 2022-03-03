@@ -9,7 +9,7 @@ configuration that allows to get the most out of Blendyn.
 ### TL;DR Links
   - [MacOSX (tested on 10.15.7) installation guide](#macosx) (eXperimental: YMMV, greatly)
   - [Windows [>=10] installation guide](#windows)
-  - [GNU/Linux [Ubuntu] installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows) (same as before: what you do in the WSL is what you would do in an Ubuntu terminal)
+  - [GNU/Linux [Ubuntu] installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#Windows) (same as before: what you do in the WSL is what you would do in an Ubuntu terminal)
   - GNU/Linux [Arch] installation guide: follow along...
 
 ## MBDyn pre-requisites
@@ -19,7 +19,7 @@ It is compiled from the source code using
 [GNU's autotools](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html).
 It can be built also on Windows using [MinGW](http://mingw.org/) or, under
 Windows 10 and above, the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about).
-Look [here](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows) 
+Look [here](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#Windows) 
 for a complete guide to install both MBDyn and Blendyn under Windows 10 using the WSL. 
 Note that **the same guide contains also, in practical terms, MBDyn installation 
 instructions for Debian/Ubuntu**.
