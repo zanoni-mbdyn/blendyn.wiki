@@ -278,6 +278,7 @@ This is the procedure that works for me:
   issue this command as superuser, for example preceding it with `sudo`):
   ```
   # ln -s /usr/local/bin/glibtool /usr/local/bin/libtool
+  # ln -s /usr/local/bin/glibtoolize /usr/local/bin/libtoolize
   ```
   5. generate the configure scripts (from the [MBDyn](https://www.mbdyn.org/) tree root
   directory, i.e. the `mbdyn/` directory in which the repository was cloned at step 3. :
