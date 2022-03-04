@@ -8,7 +8,7 @@ configuration that allows to get the most out of Blendyn.
 
 ### TL;DR Links
   - [MacOSX (tested on 10.15.7) installation guide](#macosx) (eXperimental: YMMV, greatly)
-  - [Windows [>=10] installation guide](#windows)
+  - [Windows [>=10] installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows)
   - [GNU/Linux [Ubuntu] installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#Windows) (same as before: what you do in the WSL is what you would do in an Ubuntu terminal)
   - GNU/Linux [Arch] installation guide: follow along...
 
@@ -248,13 +248,13 @@ $ ./configure --prefix=/usr/local --enable-netcdf=yes --with-lapack=yes \
 and then if all goes smoothly build (`make`) and install (`make install`) the
 package, as usual.
 
-## MacOsX
+## macOS
 
 What follows is an eXperimental guide to install [MBDyn](https://www.mbdyn.org/) in a
-MacOsX environment. It is based on my experience in building and installing MBDyn on a
+macOS environment. ~~It is based on my experience in building and installing MBDyn on a
 rather outdated machine, running OsX 10.15.7 and I don't currently have access to most
-recent version of the OS. Therefore, be careful that with different versions of OsX YMMV,
-greatly. 
+recent version of the OS~~<sup>[1](#thanksneda)</sup>. Be careful that it is still possible 
+that with different versions of macOS YMMV, greatly. 
 
 These are the steps I've followed to compile MBDyn with [LAPACK](http://www.netlib.org/lapack/),
 ([NetCDF](https://www.unidata.ucar.edu/software/netcdf/)), [GiNaC](https://www.ginac.de/),
@@ -263,6 +263,7 @@ modules support.
 
 This is the procedure that works for me:
   1. install [Homebrew](https://docs.brew.sh/Installation)
+  > IMPORTANT NOTE: it has been noted that the co-inhabitance of the XCode IDE and the CommandLine Tools is problematic to build software from source. If you already installed XCode, please skip the installation of the CommandLine Tools in the homebrew installation.
   2. install the following casks:
   ```
   $ brew install autoconf automake ginac libtool m4 netcdf openblas suite-sparse lapack
@@ -329,4 +330,7 @@ This is the procedure that works for me:
   # rm /usr/local/bin/libtoolize
   ```
   
+```
+```
+_<a name="thanksned">1</a>: EDIT: thanks to the kind support of Neda Taymourtash, I've been now able to test that the procedure works also on a macOS 12.0.1 machine running clang 13.0.0 (XCode 13.2.1)._
 
