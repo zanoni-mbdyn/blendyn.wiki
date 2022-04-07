@@ -7,7 +7,7 @@ be also useful to highlight which is the *recommended* [MBDyn](https:://www.mbdy
 configuration that allows to get the most out of Blendyn.
 
 ### TL;DR Links
-  - [MacOSX (tested on 10.15.7) installation guide](#macosx) (eXperimental: YMMV, greatly)
+  - [MacOSX (tested on 10.15.7) installation guide](#macos) (eXperimental: YMMV, greatly)
   - [Windows [>=10] installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#windows)
   - [GNU/Linux [Ubuntu] installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-Blendyn#Windows) (same as before: what you do in the WSL is what you would do in an Ubuntu terminal)
   - GNU/Linux [Arch] installation guide: follow along...
