@@ -239,81 +239,11 @@ for more information).
 
 ### Installing Blender
 Head over to the [Blender](https://www.blender.org/) website and download 
-the release that you want, *avoiding the 2.8 beta*: the Python API of Blender
-will be changed in version 2.8, and Blendyn has not yet been upgraded to 
-follow suit.
-
-Hereafter, it will be assumed that Blender version `2.79b` has been installed.
-
-### Installing Python
-Open Blender, open the Python Console and note the Python version that Blender
-uses. For the purposes of this guide, we'll suppose it is version `3.5.3`.
-
-Now download Python from the [official website](https://www.python.org/), 
-choosing the version that Blender is using. In our example, 
-you would choose `3.5.3`.
-
-In the Python setup dialog, select `Add Python to environment variables` under
-`Advanced Options`. 
-
-Download and install also GTK3 for Windows, you can find it
-[here](https://github.com/tschoonj/gtk-for-windows-runtime-environment-installer/releases/).
-
-Once Python has been installed, open a `Command Prompt (cmd)` as _Administrator_
-and use `pip` to install the additional packages required to run Blendyn with
-all features enabled (if you are not interested in plotting, install only the
-`netCDF4` module):
-```
-> pip3 install --upgrade setuptools
-> pip3 install numpy netCDF4 pygal cairosvg tinycss lxml cssselect
-```
-Now it is time to set up the Python's path in Windows 10 environmental variables.
-Go to 
-```
-My Computer -> Properties -> Advanced System Settings -> Environment Variables
-```
-Add `PYTHON` and `PYTHONPATH` environment variables, holding Python's installation
-paths. Directories must be separated by a semicolon. For example, for Python 3.5:
-```
-C:\Program Files\Python35\
-C:\Program Files\Python35\DLLs
-C:\Program Files\Python35\include
-C:\Program Files\Python35\Lib
-C:\Program Files\Python35\libs
-C:\Program Files\Python35\Scripts
-C:\Program Files\Python35\Tools
-C:\Program Files\Python35\tcl
-```
-Be aware that these paths can change, based upon the installation settings and 
-your system's configuration. If you want to find the root directory of Python 
-after you installed it, just look at the path pointed by the shortcut that can
-be found by searching for `Python` in the start panel.
-
-Now you can **delete** the `python` folder in the Blender installation directory, 
-which for Blender 2.79 should be
-```
-C:\Program Files\Blender Foundation\Blender\2.79\
-```
-
-#### Check that everything is fine
-Open Blender 2.79, open a Python Console and type the following commands, one after
-the other:
-```
-import netCDF4
-import pygal
-import cairosvg
-import tinycss
-import lxml
-import cssselect
-```
-If they all run smoothly without errors, the Python 3.5 installation 
-and the additional modules have been correctly recognised by Blender.
+the most recent release.
 
 ### Installing Blendyn
 Download the `.zip` from this repo and install the addon following the
 instructions at the top of this page.
-
-
 
 
 ```
