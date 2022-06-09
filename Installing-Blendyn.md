@@ -198,10 +198,10 @@ The part related to the [MBDyn](https://www.mdbyn.org/) installation can be used
 also as a reference for a _Blendyn-friendly_ MBDyn installation in Ubuntu 
 (and most of Debian and Ubuntu based distributions). 
 
-Also, please note that in the following guide, as was the case in the other sections
-above, commands preceded by `#` should be issued with _superuser_ privileges.
-This, generally, in the GNU/Linux environment, means that they should be preceded by 
-a "sudo" statement. Commands preceded by a `$` can instead be issued by a normal user.
+> Also, please note that in the following guide, as was the case in the other sections
+> above, commands preceded by `#` should be issued with _superuser_ privileges.
+> This, generally, in the GNU/Linux environment, means that they should be preceded by 
+> a "sudo" statement. Commands preceded by a `$` can instead be issued by a normal user.
 
 #### Installing MBDyn
 Open WSL and install the required (first `apt install` line) and additional 
