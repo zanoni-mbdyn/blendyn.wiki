@@ -234,13 +234,12 @@ and as always, build (`make`) and install (`make install`) the package.
 
 ### Recap
 At the cost of being pedantic, I'll remind you that there is no need build the
-package multiple times: you can
-install all required and additional libraries before configuring MBDyn for
-the first time. Remember also that the configure options can be combined, so
-if you want to enable NetCDF output, runtime modules and the eigenanalysis
-support, installing MBDyn in a folder that is already in the system's `PATH`,
-after having installed the related libraries listed in the previous sections
-just use
+package multiple times: you can install all required and additional libraries 
+before configuring MBDyn for the first time. Remember also that the configure 
+options can be combined, so if you want to enable NetCDF output, runtime 
+modules and the eigenanalysis support, installing MBDyn in a folder that is 
+already in the system's `PATH`, after having installed the related libraries 
+listed in the previous sections just use
 ```
 $ ./configure --prefix=/usr/local --enable-netcdf=yes --with-lapack=yes \
   --with-module=muscles --enable-runtime-loading
