@@ -211,7 +211,7 @@ Open WSL and install the required (first `apt install` line) and additional
 # apt install autoconf libtool make gcc g++ gfortran
 # apt install liblapack-dev libnetcdf-dev [ libnetcdf-cxx-legacy-dev | libnetcdf-c++4-dev ]
 ```
-meaning that you can *either* install `libnetcdf-cxx-legacy-dev` or `libnetcdf-c++4-dev`, as
+meaning that you can *either* install `libnetcdf-cxx-legacy-dev` *or* `libnetcdf-c++4-dev`, as
 [MBDyn](https://www.mdbyn.org/) supports both. The latter is actually to be preferred. 
 
 Download [MBDyn](https://www.mdbyn.org/), cloning it from the Gitlab repository 
