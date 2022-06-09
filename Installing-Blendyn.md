@@ -16,7 +16,7 @@ The basic installation of the add-on is very simple. Download the repository as 
 In [Blender](http://www.blender.org/), go to 
 `Edit` -> `Preferences` -> `Add-ons` -> `Install`
 and locate the `.zip` file that you have downloaded. The add-on will be shown 
-under the `Physics`category. You will have to activate it in the usual way, 
+under the `Physics` category. You will have to activate it in the usual way, 
 by clicking on the checkbox on the right.
 
 > If, upon the activation of the add-on, complaints that the `numpy` package
