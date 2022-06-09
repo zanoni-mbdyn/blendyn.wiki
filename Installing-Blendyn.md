@@ -188,7 +188,7 @@ $ cd /Applications/blender-2.76b-OSX_10.6-x86_64/blender.app/Contents/Resources/
 
 ### Windows
 The following guide<sup>[2](#thankssurra)</sup> will provide help in the installation of 
-both [MBDyn](https://www.mdbyn.org/) and Blendyn in Windows 10 operating system, using
+both [MBDyn](https://www.mdbyn.org/) and Blendyn in Windows 10/11 operating system, using
 the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about)
 feature. It assumes that WSL is installed, so please refer to the linked page on the
 Microsoft documentation to get started from scratch. This guide also assumes that
