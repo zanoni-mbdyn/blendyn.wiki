@@ -375,7 +375,7 @@ result. Send a request if you're interested and I'll share the final
   [7]: https://github.com/zanoni-mbdyn/blendyn/wiki/Rod-Joints
   [8]: http://www.airfoiltools.com
   [onshape]: http://www.onshape.com/
-  [CCPL]: https://creativecommons.org/licenses/by-sa/3.0/
+  [CCPL]: https://creativecommons.org/licenses/by-sa/4.0/
   [empties]: images/tutorials/puma/nodes_empties.png "MBDyn nodes imported as empties"
   [beams]: images/tutorials/puma/beams.png "MBDyn beams imported as NURBS curves"
   [rods]: images/tutorials/puma/rods.png "MBDyn rod joints imported as 3D curves"
