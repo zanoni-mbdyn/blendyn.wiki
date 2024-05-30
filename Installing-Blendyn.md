@@ -91,34 +91,38 @@ both [MBDyn](https://www.mdbyn.org/) and Blendyn in Windows 10/11 operating syst
 the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about)
 feature. It assumes that WSL is installed, so please refer to the linked page on the
 Microsoft documentation to get started from scratch. This guide also assumes that
-the distribution installed in the WSL is Ubuntu. 
+the distribution installed in the WSL is Ubuntu, but keep in mind that 
+[other are available](https://github.com/sirredbeard/awesome-wsl?tab=readme-ov-file#supported-distributions), 
+including some (albeit not officially supported by Microsoft) based on 
+Arch (for example [this](https://github.com/sileshn/ManjaroWSL2)). If you choose 
+one of the latter, you can directly head  over to the [Linux installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-MBDyn). 
 
 The part related to the [MBDyn](https://www.mdbyn.org/) installation can be used 
 also as a reference for a _Blendyn-friendly_ MBDyn installation in Ubuntu 
 (and most of Debian and Ubuntu based distributions). 
 
-> Also, please note that in the following guide, as was the case in the other sections
-> above, commands preceded by `#` should be issued with _superuser_ privileges.
-> This, generally, in the GNU/Linux environment, means that they should be preceded by 
-> a "sudo" statement. Commands preceded by a `$` can instead be issued by a normal user.
-
 #### Installing MBDyn
 Open WSL and install the required (first `apt install` line) and additional 
 (second `apt install` line) packages for MBDyn:
 ```
-# apt update
-# apt install autoconf libtool make gcc g++ gfortran
-# apt install liblapack-dev libnetcdf-dev [ libnetcdf-cxx-legacy-dev | libnetcdf-c++4-dev ]
+$ sudo apt update
+$ sudo apt install autoconf libtool make gcc g++ gfortran
+$ sudo apt install liblapack-dev libnetcdf-dev [ libnetcdf-cxx-legacy-dev | libnetcdf-c++4-dev ]
 ```
 meaning that you can *either* install `libnetcdf-cxx-legacy-dev` *or* `libnetcdf-c++4-dev`, as
 [MBDyn](https://www.mdbyn.org/) supports both. The latter is actually to be preferred. 
 
-Download [MBDyn](https://www.mdbyn.org/), cloning it from the Gitlab repository 
+Optional but recommended, to be able to perform eigenanalyses, load runtime module and enable
+some additional linear solvers (refer to the [Linux installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-MBDyn) for details):
+```
+$ sudo apt install libltdl-dev libsuitesparse-dev liblapack-dev libarpack-dev
+```
+
+Download [MBDyn](https://www.mdbyn.org/), ore clone it from the Gitlab repository 
 (install git if needed before cloning)
 ```
 $ git clone https://public.gitlab.polimi.it/DAER/mbdyn.git
 $ cd mbdyn/
-$ git checkout develop
 ```
 Generate the configure scripts:
 ```
@@ -126,15 +130,28 @@ $ sh bootstrap.sh
 ```
 You are now ready to configure, build, and install the MBDyn package:
 ```
-$ ./configure --enable-netcdf --with-lapack --prefix=/usr/local
+$ LDFLAGS="-rdynamic -lsuitesparseconfig" \
+  CPPFLAGS="-I/usr/local/include/suitesparse" \
+  ./configure \
+ --prefix=/usr/local \
+ --enable-netcdf=yes \
+ --with-umfpack=yes \
+ --with-lapack=yes \
+ --with-arpack=yes \
+ --with-module="hid hfelem" \
+ --enable-runtime-loading
 $ make -j4
-# make install
+$ sudo make install
 ```
 the choice of changing the prefix to `/usr/local` is arbitrary: one can choose
 to keep the default prefix `/usr/local/mbdyn` and add the `/usr/local/mbdyn/bin`
 directory to the systems' `PATH` environment variable (look
 [here](https://opensource.com/article/17/6/set-path-linux), for example, 
 for more information).
+
+Also the choice of building the `hid` and `hfelem` modules it is just an 
+example: you can choose which ones are of interest for you, or just remove 
+the `--with-module=""` switch entirely if you do not wish to build any of them. 
 
 ### Installing Blender
 Head over to the [Blender](https://www.blender.org/) website and download 
