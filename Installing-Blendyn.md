@@ -80,6 +80,9 @@ Blender version).
 If the packages are found, the `Install dependencies` button is hidden and a checkmark
 appears next to the Python packages names.
 
+**WARNING:** after installing and additional dependency, you should _restart_ Blender 
+to enable Blendyn to recognise and load it.
+
 **NOTE 1: Using MBDyn NetCDF output with Blendyn is *highly recommended***. 
 
 ### Windows
