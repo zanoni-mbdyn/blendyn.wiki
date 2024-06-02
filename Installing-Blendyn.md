@@ -115,7 +115,7 @@ meaning that you can *either* install `libnetcdf-cxx-legacy-dev` *or* `libnetcdf
 Optional but recommended, to be able to perform eigenanalyses, load runtime module and enable
 some additional linear solvers (refer to the [Linux installation guide](https://github.com/zanoni-mbdyn/blendyn/wiki/Installing-MBDyn) for details):
 ```
-$ sudo apt install libltdl-dev libsuitesparse-dev liblapack-dev libarpack-dev
+$ sudo apt install libltdl-dev libsuitesparse-dev liblapack-dev libarpack2-dev
 ```
 
 Download [MBDyn](https://www.mdbyn.org/), ore clone it from the Gitlab repository 
