@@ -1,5 +1,6 @@
 ## Basic Installation
-Blendyn has been ported to Blender >=2.80. 
+Blendyn aims at being compatible with the lastest available version of [Blender](www.blender.org).
+
 Blendyn is currently still compatible with [Blender](www.blender.org) 
 versions from **2.50** to **2.79**, through the code in the branch `blendyn27`.
 Be careful though, that only occasional bugfixes will be applied in that branch, 
@@ -14,20 +15,17 @@ The basic installation of the add-on is very simple. Download the repository as 
 > have access to the [bleeding edge MBDyn's source code](https://public.gitlab.polimi.it/DAER/mbdyn/tree/develop).
 
 In [Blender](http://www.blender.org/), go to 
-`Edit` -> `Preferences` -> `Add-ons` -> `Install`
+`Edit` -> `Preferences` -> `Add-ons` -> `Add-ons settings` -> `Install from Disk...`
 and locate the `.zip` file that you have downloaded. The add-on will be shown 
 under the `Physics` category. You will have to activate it in the usual way, 
 by clicking on the checkbox on the right.
 
 > If, upon the activation of the add-on, complaints that the `numpy` package
-> is not installed, please follow the instructions below to install `pip`, if
-> it is not already present in your system, and then install `numpy` with
+> is not installed are shown, please install `numpy` with
 >
-> `# pip install numpy`
->
-> or
->
-> `# pip3 install numpy`
+> `$ sudo pacman -S python-numpy`
+
+or the equivalent for your OS/distribution.
 
 ---
 ![User preferences panel of Blender --- Add-ons tab](images/blender_user_pref_1.png)
@@ -48,14 +46,11 @@ A few optional Python packages are needed to enable some additional features in
 Blendyn:
   * the `netcdf4` package is needed to import [MBDyn](https://www.mdbyn.org/) 
   results in [NetCDF](http://www.unidata.ucar.edu/software/netcdf/) format
-  * the `pygal` and `cairosvg` packages are needed to enable the plotting 
-  of [MBDyn](https://www.mbdyn.org/) output from the 
-  [Blender](https://www.blender.org) UI
-  * the `psutil` package is needed to enable running 
-  [MBDyn](https://www.mdbyn.org/) from the [Blender](https://www.blender.org) UI
- 
-Blendyn depends also on `numpy`, which should be bundled in recent
-[Blender](https://www.blender.org) versions, but may be missing on some platforms. 
+  * one of these package combinations is needed to enable the plotting of [MBDyn](https://www.mbdyn.org/) output from the [Blender](https://www.blender.org) UI: 
+    * `pygal` and `cairosvg` 
+    * `matplotlib`
+    * `bokeh`
+  * the `psutil` package is needed to enable running [MBDyn](https://www.mdbyn.org/) from the [Blender](https://www.blender.org) UI
 
 In the current version, Blendyn is equipped with an automatic system to check for the
 presence of the packages required by the additional features, and install them. The panel
